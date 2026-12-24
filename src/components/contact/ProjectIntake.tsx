@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BRAND } from "@/lib/data";
 import { PACKAGES, type PackageId } from "@/lib/offer";
@@ -91,6 +91,24 @@ export default function ProjectIntake() {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Each answer swaps in a block of another height. On a phone that can leave its
+  // start (the question, or "Hit send there") off the screen: bring it back.
+  const top = useRef<HTMLElement | null>(null);
+  const shown = useRef(`${step}${sent}`);
+  useEffect(() => {
+    if (shown.current === `${step}${sent}`) return;
+    shown.current = `${step}${sent}`;
+    const el = top.current;
+    if (!el) return;
+    const y = el.getBoundingClientRect().top;
+    if (y >= 0 && y < window.innerHeight * 0.3) return;
+    const clear = 140; // the round buttons at the top of the screen
+    const to = y + window.scrollY - clear;
+    // jump: on touch screens the smooth scroller doesn't know where the finger left the page
+    if (window.__lenis) window.__lenis.scrollTo(to, { immediate: true, force: true });
+    else window.scrollTo(0, to);
+  }, [step, sent]);
+
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => setAnswers((a) => ({ ...a, [key]: value }));
 
   const valid = [
@@ -134,7 +152,7 @@ export default function ProjectIntake() {
 
   if (sent) {
     return (
-      <div aria-live="polite">
+      <div aria-live="polite" ref={(el) => void (top.current = el)}>
         <p className="font-mono text-sm text-white/70">Almost there</p>
         <h2 className="mt-3 text-display font-semibold leading-[1.02] tracking-[-0.04em] text-white">
           Your email app should be open.
@@ -183,6 +201,7 @@ export default function ProjectIntake() {
 
   return (
     <form
+      ref={(el) => void (top.current = el)}
       onSubmit={(e) => {
         e.preventDefault();
         if (step === last) {
