@@ -10,7 +10,7 @@ import React, {
   ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { peelTheme } from "@/lib/theme-peel";
+import { sweepTheme } from "@/lib/theme-clover";
 
 /**
  * Greene Studios theme.
@@ -114,9 +114,8 @@ export function AtmosphereProvider({ children }: { children: ReactNode }) {
 
 
   const setMode = useCallback((next: ThemeMode) => {
-    // The current theme peels away from the top-right corner like a page,
-    // uncovering the next one (lib/theme-peel).
-    peelTheme(() => flushSync(() => setModeState(next)));
+    // The next theme opens out of the button as a clover (lib/theme-clover).
+    sweepTheme(() => flushSync(() => setModeState(next)));
     try {
       window.localStorage.setItem(STORAGE_MODE, next);
     } catch {

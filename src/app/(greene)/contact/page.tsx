@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="pt-32 sm:pt-40">
-      <div className="mx-auto flex max-w-[1400px] flex-col items-center px-5 pb-16 text-center sm:px-8">
+      <div className="mx-auto flex max-w-[1680px] flex-col items-center px-5 pb-16 text-center sm:px-8">
         <div className="pointer-events-none mb-6 w-[min(340px,72vw)]">
           <BrandLottie name="contact" className="aspect-square w-full" />
         </div>
@@ -32,7 +32,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-baseline justify-between gap-6 px-5 py-16 sm:px-8">
+      <div className="mx-auto flex max-w-[1680px] flex-wrap items-baseline justify-between gap-6 px-5 py-16 sm:px-8">
         <a href={`mailto:${BRAND.email}`} className="text-title font-semibold underline decoration-[var(--logo)] decoration-2 underline-offset-[6px]">
           {BRAND.email}
         </a>

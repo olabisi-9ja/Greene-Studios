@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import PricingCards from "@/components/services/PricingCards";
-import BrandLottie from "@/components/brand/BrandLottie";
+import Till from "@/components/services/Till";
+import PageIntro from "@/components/ui/PageIntro";
+import Price from "@/components/ui/Price";
+import Rise from "@/components/ui/Rise";
+import NextPage from "@/components/home/NextPage";
+import { ADD_ONS } from "@/lib/offer";
 import { FAQS } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -10,32 +14,44 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
+/** Pricing: the four packages as a till that prints a receipt, the smaller jobs, and the usual questions. */
 export default function PricingPage() {
   return (
-    <div className="px-5 pb-32 pt-32 sm:px-8 sm:pt-40">
-      <div className="relative mx-auto max-w-[1400px]">
-        <div className="flex flex-col items-center text-center">
-        <div className="pointer-events-none mb-6 w-[min(220px,55vw)]">
-          <BrandLottie name="pricing" className="aspect-square w-full" />
-        </div>
-        <p className="font-mono text-sm text-[var(--brand-text-secondary)]">Pricing</p>
-        <h1 className="mt-4 max-w-[16ch] text-display font-semibold leading-[0.95] tracking-[-0.045em]">
-          Choose how we work together.
-        </h1>
-        <p className="mt-6 max-w-[52ch] text-base text-[var(--brand-text-secondary)]">
-          Every project is quoted after a short call. Prices are converted from USD at today&apos;s rate; change the currency at the bottom of the page.
+    <>
+      <PageIntro
+        lottie="pricing"
+        label="Pricing"
+        title="Choose how we work together."
+        lead="Every project is quoted after a short call. Prices are converted from USD at today's rate; change the currency at the bottom of the page."
+      />
+
+      <section className="g-pad" aria-label="Packages">
+        <Till />
+        <p className="mt-14 text-sm text-[var(--brand-text-secondary)]">
+          Every project is quoted after a short call. Two rounds of revisions included. You own all the files.
         </p>
-        </div>
+      </section>
 
-        <div className="mt-16">
-          <PricingCards />
-        </div>
+      <section className="g-pad py-24 sm:py-36">
+        <Rise className="mb-12 text-display font-semibold leading-[0.98] tracking-[-0.045em]">Just need one thing?</Rise>
+        <ul className="g-jobs">
+          {ADD_ONS.map((a) => (
+            <li key={a.name}>
+              <span>{a.name}</span>
+              <span>
+                <Price usd={a.usd} from />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section className="mx-auto mt-28 max-w-3xl" aria-labelledby="pricing-faq">
-          <h2 id="pricing-faq" className="text-title font-semibold tracking-[-0.03em]">
+      <section className="g-pad bg-[var(--brand-surface-secondary)] py-24 sm:py-36" aria-labelledby="pricing-faq">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <Rise id="pricing-faq" className="text-display font-semibold leading-[0.98] tracking-[-0.045em]">
             Questions
-          </h2>
-          <div className="mt-8 border-t border-[var(--brand-border)]">
+          </Rise>
+          <div className="border-t border-[var(--brand-border)]">
             {FAQS.slice(0, 5).map((faq) => (
               <details key={faq.question} className="group border-b border-[var(--brand-border)] py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold [&::-webkit-details-marker]:hidden">
@@ -48,8 +64,10 @@ export default function PricingPage() {
               </details>
             ))}
           </div>
-        </section>
-      </div>
-    </div>
+        </div>
+      </section>
+
+      <NextPage />
+    </>
   );
 }

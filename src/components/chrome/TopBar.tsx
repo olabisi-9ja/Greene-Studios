@@ -1,78 +1,112 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { IconMoon, IconSun, IconClover, IconBone } from "@/components/icons/GreeneIcons";
 import Runner from "@/components/brand/Runner";
+import Menu from "@/components/chrome/Menu";
+import { CLOVER } from "@/components/scenes/clover";
 import { useAtmosphere, type VisualMode } from "@/lib/context/AtmosphereContext";
-import LiquidTip, { LiquidFilter } from "@/components/chrome/LiquidTip";
 
-/** Tapping the switch steps through the themes in this order. */
-const THEMES: { mode: VisualMode; name: string; Icon: typeof IconMoon }[] = [
-  { mode: "dark", name: "Moon", Icon: IconMoon },
-  { mode: "light", name: "Sun", Icon: IconSun },
-  { mode: "studio", name: "Studio", Icon: IconClover },
-  { mode: "raw", name: "Raw", Icon: IconBone },
+/** Tapping the clover steps through the themes in this order. */
+const THEMES: { mode: VisualMode; name: string }[] = [
+  { mode: "studio", name: "Studio green" },
+  { mode: "light", name: "Sun" },
+  { mode: "dark", name: "Moon" },
+  { mode: "raw", name: "Raw" },
 ];
 
 /**
- * Top of every page: the running mark (left), the wordmark (centre) and one
- * theme switch (right) that steps moon → sun → studio → raw. No bar behind
- * them: the mark and the switch are solid like the dock's buttons, the
- * wordmark is bare text with a halo in the page colour. Always in
- * place; only the dock at the bottom hides on scroll.
+ * Top of every page: the running mark (home), the wordmark, the menu, and the
+ * theme clover hanging under the menu button. No bar behind them. The three discs are always there; the
+ * wordmark is bare text and slips away as soon as you scroll, so it never sits
+ * on a picture or a coloured sheet.
  */
 export default function TopBar() {
   const { effectiveMode, setMode } = useAtmosphere();
-  // over a dark full-bleed hero the brand green lifts so it stays readable
-  const [overDark, setOverDark] = useState(false);
   const pathname = usePathname();
+  const [past, setPast] = useState(false);
+  // on a project page the wordmark takes that project's text colour
+  const [ink, setInk] = useState("");
+  const [open, setOpen] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+
   useEffect(() => {
-    const on = () => {
-      const hero = document.querySelector("[data-dark-hero]");
-      setOverDark(Boolean(hero && hero.getBoundingClientRect().bottom > 70));
-    };
+    setOpen(false);
+    setInk(document.querySelector<HTMLElement>(".g-case-top")?.style.getPropertyValue("--pt") ?? "");
+    const on = () => setPast(window.scrollY > 90);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [pathname]);
+
+  // while the menu is open the page behind it is out of reach
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const behind = document.querySelectorAll<HTMLElement>("main, footer, .g-dock");
+    root.classList.add("menu-open");
+    behind.forEach((e) => (e.inert = true));
+    window.__lenis?.stop();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burger.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.classList.remove("menu-open");
+      behind.forEach((e) => (e.inert = false));
+      window.__lenis?.start();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const i = Math.max(0, THEMES.findIndex((t) => t.mode === effectiveMode));
-  const current = THEMES[i];
   const next = THEMES[(i + 1) % THEMES.length];
 
   return (
-    <header className={`pointer-events-none fixed inset-x-0 top-0 z-50 ${overDark ? "[--logo:#5fbf8a]" : ""}`}>
-      <div className="relative flex items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4">
-        <LiquidFilter />
-        <span className="pointer-events-auto">
-        <LiquidTip label="Home" side="down" align="start">
-        <Link href="/" aria-label="Greene Studios, home" className="grid size-12 place-items-center rounded-full bg-[var(--logo)] text-[var(--brand-bg)] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-90 sm:size-14">
+    <header className="g-top" data-menu={open ? "" : undefined} data-past={past ? "" : undefined}>
+      <div className="g-top-bar">
+        <Link href="/" aria-label="Greene Studios, home" className="g-disc" onClick={close}>
           <span data-slot="logo" className="block">
-          <Runner mode="scroll" className="h-8 w-auto sm:h-9" title="Greene Studios" />
+            <Runner mode="scroll" className="h-[33px] w-auto" title="Greene Studios" />
           </span>
         </Link>
-        </LiquidTip>
-        </span>
 
-        <Link href="/" data-slot="wordmark" className="wordmark wordmark-float pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[1.45rem] leading-none sm:text-[2.1rem]" aria-hidden="true" tabIndex={-1}>
+        <Link href="/" data-slot="wordmark" className="wordmark g-top-name" style={ink && !open ? { color: ink } : undefined} aria-hidden="true" tabIndex={-1}>
           Greene
         </Link>
 
-        <span className="pointer-events-auto">
-        <LiquidTip label={`Switch to ${next.name}`} side="down" align="end">
-        <button
-          type="button"
-          onClick={() => setMode(next.mode)}
-          data-tour="theme"
-          aria-label={`Theme: ${current.name}. Switch to ${next.name}.`}
-          className="grid size-12 place-items-center rounded-full bg-[var(--logo)] text-[var(--brand-bg)] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-90 sm:size-14"
-        >
-          <current.Icon className="size-5 sm:size-6" />
-        </button>
-        </LiquidTip>
-        </span>
+        <div className="g-tools">
+          <button
+            ref={burger}
+            type="button"
+            onClick={() => setOpen(!open)}
+            data-tour="menu"
+            aria-label={open ? "Close menu" : "Menu"}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            className="g-disc g-burger"
+          >
+            <i />
+            <i />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode(next.mode)}
+            data-tour="theme"
+            aria-label={`Theme: ${THEMES[i].name}. Switch to ${next.name}.`}
+            className="g-disc g-disc-theme"
+          >
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d={CLOVER} />
+            </svg>
+          </button>
+        </div>
       </div>
+      <Menu open={open} close={close} />
     </header>
   );
 }

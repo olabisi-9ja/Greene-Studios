@@ -6,6 +6,7 @@ import BackToTop from "@/components/chrome/BackToTop";
 import CurrencySelect from "@/components/chrome/CurrencySelect";
 import MotionToggle from "@/components/chrome/MotionToggle";
 import { NewMark } from "@/components/chrome/NewMark";
+import Giant from "@/components/scenes/Giant";
 import SocialIcons from "@/components/ui/SocialIcons";
 
 const PAGES = [
@@ -32,7 +33,7 @@ export default function Footer() {
   return (
     <footer className="cv-auto relative overflow-hidden border-t border-[var(--brand-border)] px-5 pt-20 sm:px-8">
 
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1680px]">
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
           <div>
             <p className="text-title font-semibold leading-[1.02] tracking-[-0.035em]">
@@ -81,13 +82,7 @@ export default function Footer() {
           <DotGlobe />
         </div>
 
-        <p className="wordmark -mt-6 select-none text-center text-[clamp(5rem,22vw,19rem)] leading-[0.8]" aria-hidden="true">
-          {"Greene".split("").map((c, i) => (
-            <span key={i} className="wordmark-letter">
-              {c}
-            </span>
-          ))}
-        </p>
+        <Giant />
 
         <div className="mt-10 flex flex-col gap-3 text-sm text-[var(--brand-text-secondary)] md:flex-row md:items-center md:justify-between">
           <span>© {year} Greene Studios</span>

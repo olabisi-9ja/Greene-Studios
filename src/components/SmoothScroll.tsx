@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { addTick } from "@/lib/scene";
+import { useMotionOff } from "@/lib/motion-pref";
 
 declare global {
   interface Window {
@@ -21,12 +23,13 @@ export default function SmoothScroll({
   // Next.js's own scroll restoration instead of being forced to top.
   const lastIdxRef = useRef<number | undefined>(undefined);
 
-  // Init Lenis once for the whole session (root layout). Skipped entirely
-  // for reduced-motion users: they keep the native, immediate scroll.
+  const still = useMotionOff();
+
+  // Lenis runs for the whole session (root layout), on the page's shared
+  // frame loop and ahead of the scroll scenes. Skipped entirely with
+  // animations off: those visitors keep the native, immediate scroll.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    if (still) return;
 
     const lenis = new Lenis({
       lerp: 0.09, // Snappy linear interpolation instead of long duration
@@ -35,21 +38,16 @@ export default function SmoothScroll({
     });
 
     lenisRef.current = lenis;
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+    window.__lenis = lenis;
+    const stop = addTick((time) => lenis.raf(time), true);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stop();
       window.__lenis = undefined;
       lenisRef.current = null;
       lenis.destroy();
     };
-  }, []);
+  }, [still]);
 
   // When the route changes, start the new page at the top.
   // Lenis keeps its own scroll state across App Router navigations,

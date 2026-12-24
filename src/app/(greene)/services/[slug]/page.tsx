@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { SERVICES } from "@/lib/data";
 import PageIntro from "@/components/ui/PageIntro";
 import Price from "@/components/ui/Price";
+import Tile from "@/components/work/Tile";
+import { PROJECTS_BY_SLUG } from "@/lib/work";
 import NextPage from "@/components/home/NextPage";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,6 +27,20 @@ const LOTTIE: Record<string, string> = {
   "ai-integration": "hero-products",
 };
 
+/** Two projects that show each service, the first one large. */
+const WORK: Record<string, [string, string]> = {
+  "web-design": ["emilyville", "phay"],
+  "ui-ux": ["safe", "comuta"],
+  branding: ["asaph", "strike"],
+  "frontend-dev": ["olabisi", "adetayo"],
+  "motion-design": ["greene", "redwhale"],
+  "product-design": ["roar", "safe"],
+  "web-applications": ["sentry", "couchlight"],
+  "ai-integration": ["aipal", "sentry"],
+  "design-systems": ["bloom", "luminary"],
+  "seo-geo-aeo": ["teedan", "emilyville"],
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = find((await params).slug);
   if (!service) return { title: "Service not found" };
@@ -41,7 +58,7 @@ export default async function ServicePage({ params }: Props) {
   const service = find((await params).slug);
   if (!service) notFound();
   const others = SERVICES.filter((s) => s.id !== service.id).slice(0, 3);
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app";
+  const base = SITE_URL;
 
   return (
     <>
@@ -61,7 +78,7 @@ export default async function ServicePage({ params }: Props) {
 
       <PageIntro lottie={LOTTIE[service.id]} label="Service" title={service.title} lead={service.description} />
 
-      <div className="mx-auto -mt-4 flex max-w-[1400px] flex-wrap items-center justify-center gap-6 px-5 pb-20 sm:px-8">
+      <div className="mx-auto -mt-4 flex max-w-[1680px] flex-wrap items-center justify-center gap-6 px-5 pb-20 sm:px-8">
         <p className="text-title font-semibold tracking-[-0.03em]">
           <Price usd={service.fromUsd} from />
         </p>
@@ -73,7 +90,15 @@ export default async function ServicePage({ params }: Props) {
         </Link>
       </div>
 
-      <section className="mx-auto grid max-w-[1400px] gap-16 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-24">
+      <section className="g-pad pb-16" aria-label="From our work">
+        <div className="g-wall">
+          {(WORK[service.id] ?? []).map((slug, i) => (
+            <Tile key={slug} p={PROJECTS_BY_SLUG[slug]!} span={i ? 4 : 8} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1680px] gap-16 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-24">
         <div>
           <h2 className={h2}>What it is</h2>
           <p className="mt-6 max-w-[54ch] text-base leading-relaxed">{service.whatIsIt}</p>
@@ -90,7 +115,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8">
+      <section className="mx-auto max-w-[1680px] px-5 py-16 sm:px-8">
         <h2 className={h2}>How we go about it</h2>
         <ul className="m-0 mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
           {service.approach.map((a) => (
@@ -102,7 +127,7 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="mx-auto grid max-w-[1400px] gap-16 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-24">
+      <section className="mx-auto grid max-w-[1680px] gap-16 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-24">
         <div>
           <h2 className={h2}>What you get</h2>
           <ul className="m-0 mt-6 list-none border-t border-[var(--brand-border)] p-0">

@@ -1,96 +1,300 @@
 import { IMAGE_DIMS } from "@/lib/image-dims";
 /**
- * The studio's own work: real projects only. Images live in
- * public/images/real/<slug>/: NN.webp are the presentation pictures (01 is
- * the cover), live-desktop/live-mobile are screenshots of the live site.
+ * The studio's work, in the order it is shown. Pictures live in
+ * public/images/real/<slug>/ and are found by name, so adding one is a matter
+ * of dropping the file in and running npm run images:dims:
+ *   wide, tall     the cover, landscape and portrait
+ *   01, 02 …       presentation pictures
+ *   s01, s02 …     screens of the site, shown in the scrolling row
+ *   live-desktop, live-mobile   screenshots of the live site; a newer capture gets
+ *                               a new name (-2026), since pictures are cached by name
  * Copy is kept short and factual; edit it freely.
  */
-export type Project = {
+type Entry = {
   slug: string;
   name: string;
   kind: string;
+  /** The project's own colour, behind its case page and covers. */
+  bg: string;
+  /** Whether that colour is dark enough to need light text. */
+  dark: boolean;
+  /** Designed by us, for us: not a client project. Always labelled as such. */
+  concept?: boolean;
   /** One line under the name. */
   line: string;
   /** A short paragraph for the project page. */
   about: string;
   /** What we made. */
   made: string[];
-  images: string[];
-  /** Screenshots of the live site, when there is one. */
-  live?: { desktop: string; mobile: string };
   url?: string;
 };
 
-// only pictures that exist (lib/image-dims lists every file in /public/images), so a deleted
-// picture drops out of its project instead of showing as a broken image
-const imgs = (slug: string, n: number) =>
-  Array.from({ length: n }, (_, i) => `/images/real/${slug}/${String(i + 1).padStart(2, "0")}.webp`).filter((src) => src in IMAGE_DIMS);
-const shots = (slug: string) => ({ desktop: `/images/real/${slug}/live-desktop.webp`, mobile: `/images/real/${slug}/live-mobile.webp` });
+export type Project = Entry & {
+  /** Cover, landscape. */
+  wide: string;
+  /** Cover, portrait: phones and narrow tiles. */
+  tall: string;
+  pics: string[];
+  screens: string[];
+};
 
-export const PROJECTS: Project[] = [
+const ENTRIES: Entry[] = [
   {
     slug: "aipal",
     name: "AiPal",
     kind: "Brand identity · Mobile app · Website",
+    bg: "#9DB094",
+    dark: false,
     line: "A voice-first personal assistant, from the mark to every screen.",
     about: "AiPal helps people stay organised and supported by talking to it. We made the brand, the app and the site that sells it, in one calm green system.",
     made: ["Logo and app icon", "Mobile app design", "Website", "Brand system"],
-    images: imgs("aipal", 10),
-    live: shots("aipal"),
     url: "https://www.aipalassist.com/",
   },
   {
-    slug: "payvault",
-    name: "PayVault",
-    kind: "Brand identity · Website",
-    line: "A secure fintech brand that looks as safe as it is.",
-    about: "A payments company that needed to feel solid from the first look. A shield mark, a strict type system and a site built around trust.",
-    made: ["Logo", "Website design", "Brand applications"],
-    images: imgs("payvault", 3),
+    slug: "asaph",
+    name: "Asaph",
+    kind: "Brand identity · Signage · Website",
+    bg: "#1546B8",
+    dark: true,
+    line: "A solar brand that stays on when the grid goes.",
+    about: "Asaph installs solar. We made the mark, the colours and everything that carries them: the van, the helmets, the stickers on the inverters, the paperwork and the website.",
+    made: ["Logo and colours", "Van, helmets and uniforms", "Signs and stickers", "Stationery", "Website design"],
+  },
+  {
+    slug: "comuta",
+    name: "Comuta",
+    kind: "Brand · Mobile app · Website",
+    bg: "#C3EE62",
+    dark: false,
+    line: "Book your seat, not a whole car.",
+    about: "Comuta is shared commuting. Riders book a seat ahead of time on a trip a verified driver is already making. The app and the website are built around that one idea.",
+    made: ["Rider and driver app", "Website", "Illustrations"],
+    url: "https://comuta.com.ng/",
+  },
+  {
+    slug: "emilyville",
+    name: "Emily Ville Estate",
+    kind: "Website",
+    bg: "#A8604D",
+    dark: true,
+    line: "New homes, prices up front, a visit one tap away.",
+    about: "Emily Ville is a gated, seven-hectare estate. The site shows the homes, the plan and the streets between them, then makes it easy to come and see.",
+    made: ["Website design and build", "Homes and estate plan", "Visit booking"],
+    url: "https://emilyville.com.ng/",
   },
   {
     slug: "strike",
     name: "Strike",
     kind: "Brand identity · Apparel · E-commerce",
+    bg: "#A3A39D",
+    dark: false,
     line: "Heavyweight streetwear, built for concrete.",
     about: "A clothing label with a hard edge. The wordmark, the apparel graphics and an online store that feels like the clothes.",
     made: ["Wordmark", "Apparel graphics", "E-commerce website"],
-    images: imgs("strike", 4),
-    live: shots("strike"),
     url: "https://str-ke.vercel.app/",
   },
   {
-    slug: "safe",
-    name: "S.A.F.E.",
-    kind: "Product design · Web app · Mobile app",
-    line: "A safety dashboard and SOS app, built for quick decisions.",
-    about: "Security teams watch the dashboard; people in trouble press one button on their phone. Both had to be clear under pressure.",
-    made: ["Web dashboard", "Mobile SOS app", "Design system"],
-    images: imgs("safe", 1),
+    slug: "adetayo",
+    name: "Adetayo Studios",
+    kind: "Website",
+    bg: "#F0BE12",
+    dark: false,
+    line: "An artist's studio, hung like an exhibition.",
+    about: "Portraits in red, violet and gold, on a site that gets out of their way. The work comes first, then the process, then the artist.",
+    made: ["Website design and build", "Gallery", "Studio journal"],
+    url: "https://adetayo-studios.vercel.app/",
+  },
+  {
+    slug: "roar",
+    name: "Roar",
+    kind: "Product design · Mobile app",
+    bg: "#43105A",
+    dark: true,
+    line: "Every fan is another angle.",
+    about: "Fans film the match from their seats. Roar sorts those clips into moments, adds games to play while you watch, and lets you call for help from your section. Made for a football hackathon.",
+    made: ["App design", "Brand", "Games and leaderboards"],
   },
   {
     slug: "crypto-with-shola",
     name: "Crypto with Shola",
     kind: "Brand · Website",
+    bg: "#F2643A",
+    dark: false,
     line: "Live trading and mentorship, without the hype.",
     about: "A crypto educator's home online: lessons, signals and a community to join. Warm, plain and easy to trust.",
     made: ["CWS mark", "Website", "Membership pages"],
-    images: imgs("crypto-with-shola", 1),
-    live: shots("crypto-with-shola"),
     url: "https://crypto-with-shola.vercel.app/",
+  },
+  {
+    slug: "phay",
+    name: "Phay Shot It",
+    kind: "Website",
+    bg: "#6E7A4A",
+    dark: true,
+    line: "A photographer's site where every picture gets the whole screen.",
+    about: "Portraits, moments, culture and style. The pictures run edge to edge and the words stay small, so nothing competes with the faces.",
+    made: ["Website design and build", "Photo stories", "Booking"],
+    url: "https://phay-shot-it.vercel.app/",
+  },
+  {
+    slug: "payvault",
+    name: "PayVault",
+    kind: "Brand identity · Website",
+    bg: "#0F6B4B",
+    dark: true,
+    concept: true,
+    line: "A secure fintech brand that looks as safe as it is.",
+    about: "Payments that keep working when the network does not. A shield mark, a strict type system and a site built around trust.",
+    made: ["Logo", "Website design", "Brand applications"],
+    url: "https://payvault-phi.vercel.app/",
+  },
+  {
+    slug: "couchlight",
+    name: "Couchlight",
+    kind: "Product · Browser extension · Website",
+    bg: "#C22347",
+    dark: true,
+    line: "Different rooms. Same film.",
+    about: "Press play once and it plays for everyone, with chat, reactions and video calls beside it. No account, no ads and no paid version.",
+    made: ["Web app", "Browser extension", "Brand"],
+    url: "https://couchlight.abeladigun11.workers.dev/",
+  },
+  {
+    slug: "teedan",
+    name: "Tee-Dan",
+    kind: "Website",
+    bg: "#8FB9D6",
+    dark: false,
+    line: "Solar and backup power, by day and by night.",
+    about: "One switch turns the page from day to night and shows what the system does for you. Then it works out what your own home or business needs.",
+    made: ["Website design and build", "Day and night mode", "Assessment tool"],
+    url: "https://tee-dan.vercel.app/",
+  },
+  {
+    slug: "safe",
+    name: "S.A.F.E.",
+    kind: "Product design · Web app · Mobile app",
+    bg: "#DDD8D0",
+    dark: false,
+    line: "A safety dashboard and SOS app, built for quick decisions.",
+    about: "Security teams watch the dashboard; people in trouble press one button on their phone. Both had to be clear under pressure.",
+    made: ["Web dashboard", "Mobile SOS app", "Design system"],
+    url: "https://safe-kwasu.vercel.app/",
+  },
+  {
+    slug: "sentry",
+    name: "Sentry",
+    kind: "Product design · Web app",
+    bg: "#5B6470",
+    dark: true,
+    line: "Built in one night. First place.",
+    about: "An AI safety platform that reads incident reports, sorts them by urgency and helps people respond. It won Build with Gemma in 2026.",
+    made: ["Product design", "Web dashboard", "Mobile SOS"],
+    url: "https://sentry-7r67.onrender.com",
+  },
+  {
+    slug: "olabisi",
+    name: "Olabisi Adigun",
+    kind: "Website",
+    bg: "#2B47E0",
+    dark: true,
+    line: "Designs it. Builds it.",
+    about: "The founder's own site: the work, how the decisions get made, and a way to ask about both.",
+    made: ["Website design and build", "Writing"],
+    url: "https://olabisiadigun.xyz/",
   },
   {
     slug: "greene",
     name: "Greene Studios",
     kind: "Brand identity",
+    bg: "#D9B02B",
+    dark: false,
     line: "Our own identity: the runner, the type and the posts.",
     about: "The studio's own brand: the running mark with the clover pen, Montserrat, the greens and Clover Yellow, and the posts and guide that carry them.",
     made: ["Logo and runner", "Social posts", "Brand guide"],
-    images: imgs("greene", 2),
+  },
+  {
+    slug: "mandura",
+    name: "Mandura",
+    kind: "Website",
+    bg: "#F2B21B",
+    dark: false,
+    concept: true,
+    line: "Make hard work easier.",
+    about: "A website for a supplier of pallet jacks, forklifts and hoists. Find equipment by the job you need done, compare it, and ask for a quote.",
+    made: ["Website design", "Equipment finder", "Quote request"],
+  },
+  {
+    slug: "redwhale",
+    name: "Red Whale",
+    kind: "Website",
+    bg: "#17573C",
+    dark: true,
+    concept: true,
+    line: "Gifts worth unwrapping.",
+    about: "A festive home page for a gadget store. Pick who you're shopping for and the wrapping paper opens on the right gift.",
+    made: ["Home page design", "Gift finder"],
+  },
+  {
+    slug: "bloom",
+    name: "Bloom",
+    kind: "Brand identity · Healthcare",
+    bg: "#1C6E78",
+    dark: true,
+    concept: true,
+    line: "Care that keeps up with you.",
+    about: "People open healthcare software on their worst day. Large type, big touch targets, and colour that never carries meaning on its own.",
+    made: ["Brand system", "Website design"],
+  },
+  {
+    slug: "luminary",
+    name: "Luminary",
+    kind: "Brand identity · Analytics",
+    bg: "#2D5BE3",
+    dark: true,
+    concept: true,
+    line: "Every number, one keystroke away.",
+    about: "Analytics for the person who has the tool open for eight hours, not eight minutes. Neutral graphite, so the data is the only thing with colour.",
+    made: ["Brand system", "Website design"],
+  },
+  {
+    slug: "vera",
+    name: "Vera",
+    kind: "Brand identity · Skin and bath",
+    bg: "#CDB899",
+    dark: false,
+    concept: true,
+    line: "Made from things you can name.",
+    about: "A palette taken from clay, sand and moss, one serif given room to breathe, and nothing on the page that snaps.",
+    made: ["Brand system", "Website design"],
   },
 ];
 
-export const PROJECTS_BY_SLUG = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
+const files = Object.keys(IMAGE_DIMS);
+// pictures are cached for a week by name, so redone ones move to a new folder
+const folder = (slug: string) => (slug === "greene" ? "greene-org" : slug);
+const found = (slug: string, name: RegExp) => files.filter((f) => f.startsWith(`/images/real/${folder(slug)}/`) && name.test(f)).sort();
 
-/** Every picture of a project, presentation first, then the live site. */
-export const allPictures = (p: Project) => [...p.images, ...(p.live ? [p.live.desktop, p.live.mobile] : [])];
+export const PROJECTS: Project[] = ENTRIES.map((p) => ({
+  ...p,
+  wide: `/images/real/${folder(p.slug)}/wide.webp`,
+  tall: `/images/real/${folder(p.slug)}/tall.webp`,
+  pics: [...found(p.slug, /\/\d+\.webp$/), ...found(p.slug, /\/live-mobile(-\d+)?\.webp$/)],
+  screens: [...found(p.slug, /\/live-desktop(-\d+)?\.webp$/), ...found(p.slug, /\/s\d+\.webp$/)],
+}));
+
+export const PROJECTS_BY_SLUG: Record<string, Project | undefined> = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
+
+/** What it is, with concepts marked. */
+export const kindOf = (p: Project) => (p.concept ? `${p.kind} · Concept` : p.kind);
+
+/** Text colour that reads on the project's own colour. */
+export const inkOf = (p: Project) => (p.dark ? "#fafaf7" : "#141414");
+
+/** Another landscape cover for the home page strip, where the cards are smaller than a full-width cover. */
+const STRIP_COVER: Record<string, string> = { asaph: "/images/real/asaph/15.webp" };
+
+/** The ten in the home page marquee, in order. */
+export const FEATURED = ["aipal", "asaph", "comuta", "adetayo", "emilyville", "roar", "phay", "redwhale", "strike", "crypto-with-shola"].map(
+  (s): Project => ({ ...PROJECTS_BY_SLUG[s]!, wide: STRIP_COVER[s] ?? PROJECTS_BY_SLUG[s]!.wide }),
+);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Montserrat, self-hosted and preloaded: the Latin variable file (every
@@ -22,7 +23,7 @@ export const viewport: import("next").Viewport = {
 };
 
 export const metadata: Metadata = {
- metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app"),
+ metadataBase: new URL(SITE_URL),
   title: {
     default: "Greene Studios · Digital Design Studio",
  template: "%s | Greene Studios",
@@ -91,6 +92,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      d.classList.remove("mode-studio");
      d.classList.add("mode-" + m);
      d.setAttribute("data-mode", m);
+     // scroll scenes and reveals (scenes.css) only when motion is on
+     var mo = localStorage.getItem("greene-motion");
+     if (mo === "on" || (mo !== "off" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("motion");
      if (sessionStorage.getItem("greene:loaded") === "1") d.classList.add("loader-seen");
    } catch (e) {}
  })();`,

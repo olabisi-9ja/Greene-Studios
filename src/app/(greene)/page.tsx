@@ -1,8 +1,9 @@
 import Hero from "@/components/home/Hero";
-import About from "@/components/home/About";
+import Marquee from "@/components/scenes/Marquee";
+import Pocket from "@/components/scenes/Pocket";
+import Sheets from "@/components/scenes/Sheets";
+import { Numbers, Statement } from "@/components/home/About";
 import ToolMarquee from "@/components/home/ToolMarquee";
-import Work from "@/components/home/Work";
-import Services from "@/components/home/Services";
 import FAQSection from "@/components/home/FAQSection";
 import NextPage from "@/components/home/NextPage";
 import { preload } from "react-dom";
@@ -10,8 +11,10 @@ import { FAQS } from "@/lib/data";
 import { HERO_FIRST } from "@/lib/hero-words";
 
 /**
- * Homepage: the hero, the tools we use, the studio, the work, what we do, questions, and the
- * next step. The footer carries the globe.
+ * Homepage. The hero draws back as an endless row of projects slides up over
+ * it; then the tools, the sketch that ends up in a pocket, who
+ * we are, what we do as four sheets, the numbers, questions, and the next
+ * step. The footer carries the globe.
  */
 export default function HomePage() {
   // the hero's first animations download alongside the page, so they're ready the
@@ -21,21 +24,17 @@ export default function HomePage() {
   }
   return (
     <>
-      <Hero />
+      {/* the two share the screen for the first scroll, one sliding up over the other */}
+      <div className="relative">
+        <Hero />
+        <Marquee />
+      </div>
       <ToolMarquee />
-      {/* below the fold: skipped by the browser until scrolled near (.cv-auto) */}
-      <div className="cv-auto">
-        <About />
-      </div>
-      <div className="cv-auto">
-        <Work />
-      </div>
-      <div className="cv-auto">
-        <Services />
-      </div>
-      <div className="cv-auto">
-        <FAQSection />
-      </div>
+      <Pocket />
+      <Statement />
+      <Sheets />
+      <Numbers />
+      <FAQSection />
       <NextPage />
 
       <script

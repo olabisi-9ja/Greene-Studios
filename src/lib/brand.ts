@@ -1,4 +1,5 @@
 import { RUNNER_D } from "@/components/brand/runnerPath";
+import { DOMAIN, EMAIL } from "@/lib/site";
 
 /**
  * The Greene brand, as values: what the Blueprint page (/blueprint) shows
@@ -9,8 +10,8 @@ import { RUNNER_D } from "@/components/brand/runnerPath";
 export const BASICS = [
   { label: "Name", value: "Greene Studios" },
   { label: "Tagline", value: "Digital Design Studio" },
-  { label: "Email", value: "hello@greenestudios.com" },
-  { label: "Website", value: "greene-studios.vercel.app" },
+  { label: "Email", value: EMAIL },
+  { label: "Website", value: DOMAIN },
 ];
 
 export type Swatch = {

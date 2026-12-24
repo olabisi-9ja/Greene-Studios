@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { RUNNER_D } from "@/components/brand/runnerPath";
+import { DOMAIN } from "@/lib/site";
 
 export const runtime = "edge";
 
@@ -44,7 +45,7 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: 40, fontSize: 24, color: "rgba(250,250,247,0.7)" }}>
             <span>Greene Studios, Digital Design Studio</span>
-            <span>greene-studios.vercel.app</span>
+            <span>{DOMAIN}</span>
           </div>
         </div>
       </div>

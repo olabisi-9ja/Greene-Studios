@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JOURNAL_ARTICLES } from "@/lib/data";
 import Pic from "@/components/ui/Pic";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -89,7 +88,7 @@ export default async function JournalArticlePage({ params }: Props) {
         )}
       </div>
 
-      <section className="mx-auto max-w-[1400px] border-t border-[var(--brand-border)] px-5 py-20 sm:px-8">
+      <section className="mx-auto max-w-[1680px] border-t border-[var(--brand-border)] px-5 py-20 sm:px-8">
         <div className="flex items-end justify-between gap-6">
           <h2 className="text-title font-semibold tracking-[-0.04em]">Keep reading</h2>
           <Link href="/journal" className="font-semibold underline-offset-4 hover:underline">
