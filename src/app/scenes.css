@@ -308,7 +308,7 @@ html:not(.motion) .g-reel { overflow-x: auto; }
 html.motion .g-pan { height: 420vh; }
 html.motion .g-pan-stage { position: sticky; top: 0; height: 100svh; padding: 0; columns: auto; overflow: clip; touch-action: pan-y; user-select: none; cursor: grab; }
 html.motion .g-pan-stage[data-drag] { cursor: grabbing; }
-html.motion .g-pan-stage a { position: absolute; left: 0; top: 0; width: 24vw; margin: 0; opacity: 0; will-change: transform; background: var(--brand-surface-secondary); }
+html.motion .g-pan-stage a { position: absolute; left: 0; top: 0; width: 24vw; margin: 0; opacity: 0; transform: translateX(-9999px); will-change: transform; background: var(--brand-surface-secondary); }
 html.motion .g-pan-stage h1 { position: absolute; z-index: 2; left: var(--g-pad); bottom: 24px; margin: 0; color: #fff; mix-blend-mode: difference; pointer-events: none; }
 @media (max-width: 700px) { html.motion .g-pan-stage h1 { bottom: 92px; } }
 

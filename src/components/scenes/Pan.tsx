@@ -89,10 +89,11 @@ export default function Pan({ pictures }: { pictures: { src: string; name: strin
           const p = pos[i];
           const x = mod(p.x + ox + cw, W) - cw;
           const y = mod(p.y + top * speed(p.c) + p.h + 400, H[p.c]) - p.h - 400;
-          const seen = y < vh + 300 && x < vw;
+          const seen = y < vh + 500 && x < vw;
           e.style.opacity = seen ? "1" : "0";
           e.style.pointerEvents = seen ? "" : "none";
-          if (seen) e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+          // the rest wait far off to the side, so the browser doesn't download them yet
+          e.style.transform = seen ? `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)` : "translate3d(-9999px,0,0)";
         });
       },
       kill: () => {
@@ -109,7 +110,7 @@ export default function Pan({ pictures }: { pictures: { src: string; name: strin
         <h1>Gallery</h1>
         {pictures.map(({ src, name, href }, i) => (
           <Link key={src} href={href} prefetch={false} draggable={false} aria-label={name}>
-            <Pic src={src} alt="" priority={i < 2} sizes="(max-width: 700px) 44vw, 24vw" className="block h-auto w-full" />
+            <Pic src={src} alt="" priority={i < 4} sizes="(max-width: 700px) 32vw, 24vw" className="block h-auto w-full" />
           </Link>
         ))}
       </div>
