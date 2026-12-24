@@ -8,7 +8,7 @@ export const BRAND = {
  email: EMAIL,
  location: "Remote, Available worldwide",
  instagram: "https://instagram.com/greenestudios",
- twitter: "https://twitter.com/greenestudios",
+ twitter: "https://x.com/_greenestudios",
  linkedin: "https://linkedin.com/company/greenestudios",
  github: "https://github.com/greenestudios",
  founded: "2022",
