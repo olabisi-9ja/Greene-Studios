@@ -1,5 +1,5 @@
 import Hero from "@/components/home/Hero";
-import Ring from "@/components/scenes/Ring";
+import Marquee from "@/components/scenes/Marquee";
 import Pocket from "@/components/scenes/Pocket";
 import Sheets from "@/components/scenes/Sheets";
 import { Numbers, Statement } from "@/components/home/About";
@@ -11,8 +11,8 @@ import { FAQS } from "@/lib/data";
 import { HERO_FIRST } from "@/lib/hero-words";
 
 /**
- * Homepage. The hero's animations open into the ring of projects, which
- * unrolls into a row; then the tools, the sketch that ends up in a pocket, who
+ * Homepage. The hero draws back as an endless row of projects slides up over
+ * it; then the tools, the sketch that ends up in a pocket, who
  * we are, what we do as four sheets, the numbers, questions, and the next
  * step. The footer carries the globe.
  */
@@ -24,10 +24,10 @@ export default function HomePage() {
   }
   return (
     <>
-      {/* the two share the screen for the first scroll, one opening out of the other */}
+      {/* the two share the screen for the first scroll, one sliding up over the other */}
       <div className="relative">
         <Hero />
-        <Ring />
+        <Marquee />
       </div>
       <ToolMarquee />
       <Pocket />

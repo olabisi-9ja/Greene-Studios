@@ -16,12 +16,12 @@ const STEPS: Step[] = [
   {
     target: "theme",
     title: "Four themes",
-    body: "Tap here and the page peels away to the next one. Studio green, sun, moon and raw orange.",
+    body: "Tap the clover and the next one opens out of it. Studio green, sun, moon and raw orange.",
   },
   {
     target: "dock",
     title: "Your way around",
-    body: "Home, work and contact live down here. The dock tucks away while you scroll down and comes back when you scroll up.",
+    body: "Home, work and contact live down here, and tuck away while you scroll down. Everything else is in the menu, top right.",
   },
   {
     target: null,

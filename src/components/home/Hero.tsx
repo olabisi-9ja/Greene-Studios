@@ -14,7 +14,7 @@ import { easeInOut, span, useScene } from "@/lib/scene";
  * later ones don't weigh on the first load; only the one showing plays.
  *
  * On scroll it stays put and draws back into the middle of the screen while
- * the ring of projects (components/scenes/Ring) opens out from behind it. Once
+ * the row of projects (components/scenes/Marquee) slides up over it. Once
  * it has gone, its animations and its clock stop until you come back up.
  */
 const HOLD = 3.6; // seconds per word
@@ -30,7 +30,7 @@ export default function Hero() {
     let was = -1;
     return {
       tick: () => {
-        const p = span(window.scrollY / el.offsetHeight, 0.04, 0.55);
+        const p = span(window.scrollY / el.offsetHeight, 0.06, 0.85);
         if (p === was) return;
         was = p;
         const e = easeInOut(p);

@@ -289,7 +289,7 @@ export const kindOf = (p: Project) => (p.concept ? `${p.kind} · Concept` : p.ki
 /** Text colour that reads on the project's own colour. */
 export const inkOf = (p: Project) => (p.dark ? "#fafaf7" : "#141414");
 
-/** The ten that go round on the home page, in order. */
-export const RING = ["aipal", "asaph", "comuta", "adetayo", "emilyville", "roar", "phay", "redwhale", "strike", "crypto-with-shola"].map(
+/** The ten in the home page marquee, in order. */
+export const FEATURED = ["aipal", "asaph", "comuta", "adetayo", "emilyville", "roar", "phay", "redwhale", "strike", "crypto-with-shola"].map(
   (s) => PROJECTS_BY_SLUG[s]!,
 );
