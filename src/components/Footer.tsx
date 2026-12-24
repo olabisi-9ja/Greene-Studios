@@ -32,7 +32,7 @@ export default function Footer() {
   return (
     <footer className="cv-auto relative overflow-hidden border-t border-[var(--brand-border)] px-5 pt-20 sm:px-8">
 
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1680px]">
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
           <div>
             <p className="text-title font-semibold leading-[1.02] tracking-[-0.035em]">

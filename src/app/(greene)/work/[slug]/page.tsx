@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROJECTS, PROJECTS_BY_SLUG, type Project } from "@/lib/work";
-import Pic from "@/components/ui/Pic";
+import Cover from "@/components/work/Cover";
+import Reel from "@/components/scenes/Reel";
+import Pic, { ratioOf } from "@/components/ui/Pic";
+import Rise from "@/components/ui/Rise";
+import { inkOf, kindOf, PROJECTS, PROJECTS_BY_SLUG, type Project } from "@/lib/work";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app";
 
@@ -16,156 +19,147 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = PROJECTS_BY_SLUG[slug];
   if (!p) return { title: "Not found" };
-  return { title: p.name, description: `${p.name}: ${p.line}`, alternates: { canonical: `/work/${slug}` }, openGraph: { images: [p.images[0]] } };
+  return { title: p.name, description: `${p.name}: ${p.line} ${kindOf(p)}, by Greene Studios.`, alternates: { canonical: `/work/${slug}` }, openGraph: { images: [p.wide] } };
 }
 
 /**
- * A case study, laid out like an agency case page: a full-bleed opener;
- * a band with the facts (type, client, what we made) and a link to the live
- * project; the title and the story; then the work as an editorial run of
- * pictures at different sizes, broken by short text; then two more projects.
+ * Pictures set in rows: each takes a share of the width to match its shape,
+ * so a row comes out one height and nothing is cropped. `limit` is how wide a
+ * row gets (the sum of width over height) before the next one starts.
  */
-type Slot = { kind: "full" | "offset" | "pair" | "text"; src?: string[]; title?: string; body?: string; side?: "left" | "right" };
-
-function run(p: Project): Slot[] {
-  const pics = [...(p.live ? [p.live.desktop] : []), ...p.images.slice(1), ...(p.live ? [p.live.mobile] : [])];
-  const out: Slot[] = [];
-  const pattern: Slot["kind"][] = ["full", "pair", "offset", "pair"];
-  let i = 0;
-  let turn = 0;
-  while (i < pics.length) {
-    const kind = pattern[turn % pattern.length];
-    if (kind === "pair" && i + 1 < pics.length) {
-      out.push({ kind, src: [pics[i], pics[i + 1]] });
-      i += 2;
-    } else if (kind === "offset") {
-      out.push({ kind, src: [pics[i]], side: turn % 8 < 4 ? "right" : "left" });
-      i += 1;
-    } else {
-      out.push({ kind: "full", src: [pics[i]] });
-      i += 1;
+function rowsOf(pics: string[], limit: number): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let sum = 0;
+  const wide = (r: string[]) => r.reduce((s, x) => s + (ratioOf(x) ?? 1), 0);
+  for (const src of pics) {
+    row.push(src);
+    sum = wide(row);
+    if (sum >= limit) {
+      rows.push(row);
+      row = [];
+      sum = 0;
     }
-    // a short text break after the first two pictures
-    if (turn === 1) out.push({ kind: "text", title: "What we made", body: p.made.join(", ") + "." });
-    turn++;
   }
-  if (turn < 2) out.push({ kind: "text", title: "What we made", body: p.made.join(", ") + "." });
-  return out;
+  // a thin leftover joins the row above rather than standing alone
+  if (row.length) {
+    if (sum < limit * 0.55 && rows.length) rows[rows.length - 1].push(...row);
+    else rows.push(row);
+  }
+  return rows;
 }
 
-// every picture at its own shape: never cropped or zoomed
-const pic = "block h-auto w-full bg-[var(--brand-surface)]";
+function Rows({ p, limit, className }: { p: Project; limit: number; className: string }) {
+  return (
+    <div className={`g-rows ${className}`}>
+      {rowsOf(p.pics, limit).map((row) => {
+        const total = row.reduce((s, x) => s + (ratioOf(x) ?? 1), 0);
+        return (
+          <div key={row[0]}>
+            {row.map((src) => {
+              const a = ratioOf(src) ?? 1;
+              return (
+                <div key={src} className="g-pic" data-open="" style={{ "--a": a.toFixed(3) } as React.CSSProperties}>
+                  <Pic src={src} alt={`${p.name}, ${p.kind}`} sizes={`${Math.round((a / Math.max(total, limit * 0.6)) * 100)}vw`} className="block h-auto w-full" />
+                </div>
+              );
+            })}
+            {/* one tall picture on its own isn't blown up to the full width */}
+            {total < limit * 0.6 && <div className="g-space" style={{ "--a": (limit - total).toFixed(2) } as React.CSSProperties} />}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
+const colours = (p: Project) => ({ "--pc": p.bg, "--pt": inkOf(p), "--fit": `${(158 / Math.max(p.name.length, 5)).toFixed(1)}vw` }) as React.CSSProperties;
+
+/**
+ * A project: its name as large as the screen takes, on its own colour, with
+ * the cover rising out of it; what it is and what we made; the pictures in
+ * rows; the site's screens travelling past; then the next project.
+ */
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const p = PROJECTS_BY_SLUG[slug];
   if (!p) notFound();
-  const i = PROJECTS.findIndex((x) => x.slug === slug);
-  const related = [PROJECTS[(i + 1) % PROJECTS.length], PROJECTS[(i + 2) % PROJECTS.length]];
+  const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
 
   return (
     <article>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Work", item: `${SITE}/work` },
-              { "@type": "ListItem", position: 2, name: p.name, item: `${SITE}/work/${p.slug}` },
-            ],
-          }),
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Work", item: `${SITE}/work` },
+                { "@type": "ListItem", position: 2, name: p.name, item: `${SITE}/work/${p.slug}` },
+              ],
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              name: p.name,
+              description: p.about,
+              image: `${SITE}${p.wide}`,
+              url: `${SITE}/work/${p.slug}`,
+              creator: { "@type": "Organization", name: "Greene Studios", url: SITE },
+            },
+          ]),
         }}
       />
-      {/* opener */}
-      <div className="bg-[var(--brand-surface-secondary)] px-5 pb-10 pt-28 sm:px-8 sm:pt-32">
-        <Pic src={p.images[0]} alt={`${p.name}, ${p.kind}`} sizes="(min-width: 1400px) 1400px, 100vw" priority className="mx-auto block h-auto max-h-[80svh] w-auto max-w-full rounded-[8px]" />
-      </div>
 
-      {/* facts and story */}
-      <section className="bg-[var(--brand-surface-secondary)] px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="flex flex-wrap items-start justify-between gap-8">
-            <dl className="m-0 grid gap-2 text-sm">
-              {[
-                ["Type", p.kind],
-                ["Client", p.name],
-                ["Deliverables", p.made.join(", ")],
-              ].map(([k, v]) => (
-                <div key={k} className="flex gap-2">
-                  <dt className="text-[var(--brand-text-secondary)]">{k}:</dt>
-                  <dd className="m-0 font-semibold">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            {p.url && (
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold underline underline-offset-4 hover:text-[var(--logo)]">
-                Launch project
-              </a>
-            )}
-          </div>
-          <h1 className="mt-14 max-w-[22ch] text-display font-semibold leading-[1.02] tracking-[-0.04em]">
-            {p.name}: {p.line}
-          </h1>
-          <p className="mt-8 max-w-[60ch] text-base leading-relaxed text-[var(--brand-text-secondary)]">{p.about}</p>
+      <header className="g-case g-case-top" style={colours(p)}>
+        <Rise as="h1" now className="g-name">
+          {p.name}
+        </Rise>
+        <div className="g-pad flex flex-wrap justify-between gap-x-10 gap-y-3 pt-[clamp(20px,2.6vw,40px)] font-semibold">
+          <p className="max-w-[24ch] text-title leading-[1.2] tracking-[-0.03em]">{p.line}</p>
+          <p>{kindOf(p)}</p>
         </div>
-      </section>
+        <Cover p={p} sizes="100vw" priority />
+      </header>
 
-      {/* the work */}
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-[1400px] gap-6 sm:gap-10">
-          {run(p).map((s, k) => {
-            if (s.kind === "text")
-              return (
-                <div key={k} className="grid py-6 sm:grid-cols-12 sm:py-12">
-                  <div className="sm:col-span-6 sm:col-start-4">
-                    <h2 className="text-title font-semibold tracking-[-0.03em]">{s.title}</h2>
-                    <p className="mt-4 text-base leading-relaxed text-[var(--brand-text-secondary)]">{s.body}</p>
-                  </div>
-                </div>
-              );
-            if (s.kind === "pair")
-              return (
-                <div key={k} className="grid gap-6 sm:grid-cols-2 sm:gap-10">
-                  {s.src!.map((src) => (
-                    <Pic key={src} src={src} alt="" sizes="(min-width: 640px) 50vw, 100vw" className={pic} />
-                  ))}
-                </div>
-              );
-            if (s.kind === "offset")
-              return (
-                <div key={k} className="grid sm:grid-cols-12">
-                  <Pic
-                    src={s.src![0]}
-                    alt=""
-                    sizes="(min-width: 640px) 66vw, 100vw"
-                    className={`${pic} sm:col-span-8 ${s.side === "right" ? "sm:col-start-5" : "sm:col-start-1"}`}
-                  />
-                </div>
-              );
-            return <Pic key={k} src={s.src![0]} alt="" sizes="(min-width: 1400px) 1400px, 100vw" className={pic} />;
-          })}
-        </div>
-      </section>
-
-      {/* more work */}
-      <section className="border-t border-[var(--brand-border)] px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-[1400px]">
-          <h2 className="text-sm text-[var(--brand-text-secondary)]">Related projects</h2>
-          <div className="mt-8 grid gap-8 sm:grid-cols-2">
-            {related.map((r) => (
-              <Link key={r.slug} href={`/work/${r.slug}`} className="group block">
-                <Pic src={r.images[0]} alt="" sizes="(min-width: 640px) 50vw, 100vw" className="block h-auto w-full rounded-[8px] bg-[var(--brand-surface-secondary)]" />
-                <p className="mt-4 text-title font-semibold tracking-[-0.02em] group-hover:text-[var(--logo)]">
-                  {r.name}: {r.line}
-                </p>
-                <p className="mt-1 text-sm text-[var(--brand-text-secondary)]">{r.kind}</p>
-              </Link>
+      <section className="g-pad grid gap-[clamp(40px,6vw,120px)] py-24 sm:py-36 lg:grid-cols-[1.7fr_1fr]">
+        <p data-in="" className="text-[clamp(1.5rem,2.9vw,2.75rem)] font-semibold leading-[1.22] tracking-[-0.035em]">
+          {p.about}
+          {p.concept && " This is a concept, not a live client project."}
+        </p>
+        <div data-in="">
+          <h2 className="sr-only">What we made</h2>
+          <ul className="m-0 list-none p-0">
+            {p.made.map((m) => (
+              <li key={m} className="border-t border-[var(--brand-border)] py-3 font-semibold">
+                {m}
+              </li>
             ))}
-          </div>
+          </ul>
+          {p.url && (
+            <a href={p.url} target="_blank" rel="noopener noreferrer" className="g-link mt-7">
+              Visit the site
+            </a>
+          )}
         </div>
       </section>
+
+      {p.pics.length > 0 && (
+        <section className="g-pad" aria-label={`${p.name}, pictures`}>
+          <Rows p={p} limit={2.3} className="g-rows-wide" />
+          <Rows p={p} limit={0.95} className="g-rows-phone" />
+        </section>
+      )}
+
+      {p.screens.length > 1 && <Reel images={p.screens} name={p.name} />}
+
+      <Link href={`/work/${next.slug}`} className="g-case g-next mt-[clamp(80px,11vw,176px)]" style={colours(next)}>
+        <p className="g-pad font-semibold">Next</p>
+        <h2 className="g-name">{next.name}</h2>
+        <Cover p={next} sizes="100vw" alt="" />
+      </Link>
     </article>
   );
 }

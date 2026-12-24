@@ -91,6 +91,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      d.classList.remove("mode-studio");
      d.classList.add("mode-" + m);
      d.setAttribute("data-mode", m);
+     // scroll scenes and reveals (scenes.css) only when motion is on
+     var mo = localStorage.getItem("greene-motion");
+     if (mo === "on" || (mo !== "off" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("motion");
      if (sessionStorage.getItem("greene:loaded") === "1") d.classList.add("loader-seen");
    } catch (e) {}
  })();`,

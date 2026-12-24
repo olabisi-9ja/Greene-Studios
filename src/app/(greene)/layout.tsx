@@ -1,3 +1,4 @@
+import "@/app/scenes.css";
 import { AtmosphereProvider } from "@/lib/context/AtmosphereContext";
 import { CurrencyProvider } from "@/lib/context/CurrencyContext";
 import TopBar from "@/components/chrome/TopBar";
@@ -8,6 +9,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import NoiseTexture from "@/components/canvas/NoiseTexture";
 import ScrollProgress from "@/components/animations/ScrollProgress";
+import Reveals from "@/components/scenes/Reveals";
 import PageTransition from "@/components/animations/PageTransition";
 
 export default function GreeneLayout({ children }: { children: React.ReactNode }) {
@@ -25,7 +27,7 @@ export default function GreeneLayout({ children }: { children: React.ReactNode }
             "@type": "Organization",
             name: "Greene Studios",
             url: process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app",
-            logo: "/brand/greene-logo.png",
+            logo: `${process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app"}/brand/greene-logo.png`,
             email: "hello@greenestudios.com",
             description:
               "Greene Studios is a digital design studio. We design and build brands, websites and apps, one team from the first sketch to launch day.",
@@ -51,6 +53,7 @@ export default function GreeneLayout({ children }: { children: React.ReactNode }
       </SmoothScroll>
       <DockNav />
       <SiteTour />
+      <Reveals />
       </CurrencyProvider>
     </AtmosphereProvider>
   );

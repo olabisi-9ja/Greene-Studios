@@ -102,7 +102,7 @@ export default function BlueprintPage() {
   const paper = "#FAFAF7";
 
   return (
-    <div className="mx-auto max-w-[1400px] px-5 pb-40 pt-32 sm:px-8 sm:pt-40">
+    <div className="mx-auto max-w-[1680px] px-5 pb-40 pt-32 sm:px-8 sm:pt-40">
       <MarkSeen path="/blueprint" />
       <BlueprintTip />
 

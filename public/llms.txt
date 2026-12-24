@@ -4,8 +4,8 @@
 
 ## Pages
 - [Home](https://greene-studios.vercel.app/): what the studio does, selected work, services, questions
-- [Work](https://greene-studios.vercel.app/work): client projects (AiPal, PayVault, Strike, S.A.F.E., Crypto with Shola, Greene Studios) and live sites
-- [Gallery](https://greene-studios.vercel.app/gallery): every picture from the work in one scroll
+- [Work](https://greene-studios.vercel.app/work): 21 projects, each with its own page (AiPal, Asaph, Comuta, Emily Ville Estate, Strike, Adetayo Studios, Roar, Crypto with Shola, Phay Shot It, Couchlight, Tee-Dan, S.A.F.E., Sentry and more; self-initiated concepts are marked), and live sites
+- [Gallery](https://greene-studios.vercel.app/gallery): pictures from all the work on one wall
 - [Services](https://greene-studios.vercel.app/services): brand identity, web design, UI/UX, frontend development, motion, product design, web applications, AI integration, design systems, SEO
 - [Pricing](https://greene-studios.vercel.app/pricing): packages and smaller jobs
 - [Blueprint](https://greene-studios.vercel.app/blueprint): the brand guide: logo, type, colours (HEX, RGB, CMYK), imagery and patterns

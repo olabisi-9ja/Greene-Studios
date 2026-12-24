@@ -21,7 +21,7 @@ export default function TeamPage() {
         lead="No layers. The people who design and build your project are the ones you talk to."
       />
 
-      <section className="mx-auto max-w-[1400px] px-5 pb-32 sm:px-8">
+      <section className="mx-auto max-w-[1680px] px-5 pb-32 sm:px-8">
         <ul className="m-0 grid list-none gap-x-8 gap-y-16 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {TEAM.map((p, i) => (
             <li key={p.name} className={i === 0 && TEAM.length === 1 ? "sm:col-span-2 lg:col-start-2 lg:col-span-1" : ""}>

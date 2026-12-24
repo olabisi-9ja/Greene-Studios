@@ -1,24 +1,25 @@
 import BrandLottie from "@/components/brand/BrandLottie";
+import RunTrack from "@/components/scenes/RunTrack";
+import Rise from "@/components/ui/Rise";
 import { PlateLink } from "@/components/ui/Tag";
 
-/** The next step, full bleed: one animation, one line, one button. */
+/** The next step, full bleed: one animation, one line, one button, and the runner crossing a field of clovers as you scroll by. */
 export default function NextPage() {
   return (
     <section className="lottie-on-dark relative isolate overflow-hidden bg-[#111] text-[#fafaf7] [--logo:#5fbf8a]">
-      <div className="mx-auto flex min-h-[86svh] max-w-[1400px] flex-col px-5 py-16 sm:px-8">
+      <div className="mx-auto flex max-w-[1680px] flex-col px-5 pb-10 pt-20 sm:px-8 sm:pt-28">
         <div className="m-auto flex flex-col items-center text-center">
           <div className="pointer-events-none w-[min(420px,80vw)] [--brand-bg:#111] [--brand-text:#fafaf7]">
             <BrandLottie name="next" className="aspect-square w-full" />
           </div>
-          <h2 className="mt-4 max-w-[15ch] text-display font-semibold leading-[0.95] tracking-[-0.045em]">
-            Got something to build?
-          </h2>
+          <Rise className="g-giant mt-4 max-w-[11ch]">Got something to build?</Rise>
           <p className="mt-5 text-base text-white/70">Tell us about it. Two minutes.</p>
           <div className="mt-10">
             <PlateLink href="/contact">Start a project</PlateLink>
           </div>
         </div>
       </div>
+      <RunTrack />
     </section>
   );
 }

@@ -1053,6 +1053,7 @@ html:not(:active-view-transition) .theme-flap {
 .map-link {
   position: relative;
   display: flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0;

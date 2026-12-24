@@ -23,22 +23,36 @@ function read(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/**
+ * html.motion is what the scroll scenes' CSS (app/scenes.css) hangs on. The
+ * script in app/layout sets it before first paint; from then on it changes
+ * here, before anything re-renders, so scenes measure the right layout.
+ */
+function mark() {
+  document.documentElement.classList.toggle("motion", !read());
+}
+
 export function setMotionOff(off: boolean) {
   try {
     localStorage.setItem(KEY, off ? "off" : "on");
   } catch {
     /* applies for this page view only */
   }
+  mark();
   window.dispatchEvent(new Event(EVENT));
 }
 
 function subscribe(cb: () => void) {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onDevice = () => {
+    mark();
+    cb();
+  };
   window.addEventListener(EVENT, cb);
-  mq.addEventListener("change", cb);
+  mq.addEventListener("change", onDevice);
   return () => {
     window.removeEventListener(EVENT, cb);
-    mq.removeEventListener("change", cb);
+    mq.removeEventListener("change", onDevice);
   };
 }
 

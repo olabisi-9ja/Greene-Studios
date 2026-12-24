@@ -20,7 +20,7 @@ export default function JournalPage() {
     <>
       <PageIntro lottie="journal" label="Journal" title="Notes from the studio." lead="On design, building products, and running a studio." />
 
-      <section className="mx-auto max-w-[1400px] px-5 pb-24 sm:px-8">
+      <section className="mx-auto max-w-[1680px] px-5 pb-24 sm:px-8">
         <Link href={`/journal/${lead.slug}`} className="group grid items-center gap-8 md:grid-cols-[7fr_5fr] md:gap-14">
           <Pic src={lead.image} alt="" priority sizes="(min-width: 768px) 58vw, 100vw" className="block h-auto w-full rounded-[8px] bg-[var(--brand-surface-secondary)]" />
           <div>
