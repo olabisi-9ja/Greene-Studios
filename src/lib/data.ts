@@ -9,7 +9,7 @@ export const BRAND = {
  location: "Remote, Available worldwide",
  instagram: "https://instagram.com/greenestudios",
  twitter: "https://x.com/_greenestudios",
- linkedin: "https://linkedin.com/company/greenestudios",
+ linkedin: "https://www.linkedin.com/in/abel-adigun-ab1bb4255",
  github: "https://github.com/greenestudios",
  founded: "2022",
 };
