@@ -17,8 +17,8 @@ const THEMES: { mode: VisualMode; name: string }[] = [
 ];
 
 /**
- * Top of every page: the running mark (home), the wordmark, the theme clover
- * and the menu. No bar behind them. The three discs are always there; the
+ * Top of every page: the running mark (home), the wordmark, the menu, and the
+ * theme clover hanging under the menu button. No bar behind them. The three discs are always there; the
  * wordmark is bare text and slips away as soon as you scroll, so it never sits
  * on a picture or a coloured sheet.
  */
@@ -81,17 +81,6 @@ export default function TopBar() {
 
         <div className="g-tools">
           <button
-            type="button"
-            onClick={() => setMode(next.mode)}
-            data-tour="theme"
-            aria-label={`Theme: ${THEMES[i].name}. Switch to ${next.name}.`}
-            className="g-disc g-disc-theme"
-          >
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d={CLOVER} />
-            </svg>
-          </button>
-          <button
             ref={burger}
             type="button"
             onClick={() => setOpen(!open)}
@@ -103,6 +92,17 @@ export default function TopBar() {
           >
             <i />
             <i />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode(next.mode)}
+            data-tour="theme"
+            aria-label={`Theme: ${THEMES[i].name}. Switch to ${next.name}.`}
+            className="g-disc g-disc-theme"
+          >
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d={CLOVER} />
+            </svg>
           </button>
         </div>
       </div>

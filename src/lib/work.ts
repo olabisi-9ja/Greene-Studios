@@ -291,7 +291,10 @@ export const kindOf = (p: Project) => (p.concept ? `${p.kind} · Concept` : p.ki
 /** Text colour that reads on the project's own colour. */
 export const inkOf = (p: Project) => (p.dark ? "#fafaf7" : "#141414");
 
+/** Another landscape cover for the home page strip, where the cards are smaller than a full-width cover. */
+const STRIP_COVER: Record<string, string> = { asaph: "/images/real/asaph/15.webp" };
+
 /** The ten in the home page marquee, in order. */
 export const FEATURED = ["aipal", "asaph", "comuta", "adetayo", "emilyville", "roar", "phay", "redwhale", "strike", "crypto-with-shola"].map(
-  (s) => PROJECTS_BY_SLUG[s]!,
+  (s): Project => ({ ...PROJECTS_BY_SLUG[s]!, wide: STRIP_COVER[s] ?? PROJECTS_BY_SLUG[s]!.wide }),
 );

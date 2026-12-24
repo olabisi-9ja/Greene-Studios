@@ -12,7 +12,7 @@ import { RUNNER_D } from "./runnerPath";
  */
 
 type P = readonly [number, number];
-type Shape = { n: number; x: Float64Array; y: Float64Array; w: Float64Array[] };
+type Shape = { n: number; x: Float64Array; y: Float64Array; w: Float64Array[]; soft: Float64Array[] };
 export type Turn = { at: P; deg: number };
 
 // the subpaths of RUNNER_D, in the order they're drawn
@@ -85,11 +85,18 @@ function cap(c: P, a: P, b: P): P[] {
 
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
+/** How far past a joint's bend the outline may relax. */
+const RELAX = 25;
+/** The hips keep their bulk: they hide the tops of the legs. */
+const GIVE = 0.15;
+/** Rounds of relaxing: more is smoother. */
+const ROUNDS = 60;
+
 /**
  * A closed shape with one weight list per joint. `up` and `down` are where a
  * weight rises to 1 and falls back to 0 along the outline: [middle, half-length].
  */
-type Ramp = { up: [P, number]; down: [P, number] };
+type Ramp = { up: [P, number]; down: [P, number]; give?: number };
 function shape(pts: P[], ramps: Ramp[]): Shape {
   const along = [0];
   for (let i = 1; i < pts.length; i++) along.push(along[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -101,7 +108,18 @@ function shape(pts: P[], ramps: Ramp[]): Shape {
     // a stretch that runs over the outline's start is on at both ends
     return Float64Array.from(along, (s) => (u < v ? rise(s) * fall(s) : Math.max(rise(s), fall(s))));
   });
-  return { n: pts.length, x: Float64Array.from(pts, (p) => p[0]), y: Float64Array.from(pts, (p) => p[1]), w };
+  const total = along[along.length - 1];
+  const soft = ramps.map(({ up, down, give = 1 }) =>
+    Float64Array.from(along, (s) =>
+      give * Math.max(
+        ...[up, down].map(([p, half]) => {
+          const d = Math.abs(s - along[near(pts, p)]);
+          return ease((half + RELAX - Math.min(d, total - d)) / RELAX);
+        }),
+      ),
+    ),
+  );
+  return { n: pts.length, x: Float64Array.from(pts, (p) => p[0]), y: Float64Array.from(pts, (p) => p[1]), w, soft };
 }
 
 function build() {
@@ -140,9 +158,9 @@ function build() {
       [...run(body, [366, 446], [418, 480]), ...run(body, [396, 531], [228, 574]), ...run(body, [193, 526], [368, 442])],
       [
         { up: [[388, 360], 26], down: [[394, 408], 12] },
-        { up: [[346, 478], 16], down: [[333, 516], 30] },
-        { up: [[284, 541], 30], down: [[236, 477], 34] },
-        { up: [[236, 477], 34], down: [[346, 478], 16] },
+        { up: [[346, 478], 16], down: [[333, 516], 30], give: GIVE },
+        { up: [[284, 541], 30], down: [[236, 477], 34], give: GIVE },
+        { up: [[236, 477], 34], down: [[346, 478], 16], give: GIVE },
       ],
     ),
     /** the head's turn, then the curled arm's */
@@ -164,13 +182,43 @@ export type Part = keyof ReturnType<typeof build>;
 
 const f = (v: number) => Math.round(v * 10) / 10;
 
+/** Lets each point drift towards the middle of its neighbours, by its own share. */
+function relax(X: number[], Y: number[], slack: Float64Array, n: number) {
+  for (let r = 0; r < ROUNDS; r++) {
+    const x0 = X[0];
+    const y0 = Y[0];
+    let ax = X[n - 1];
+    let ay = Y[n - 1];
+    for (let i = 0; i < n; i++) {
+      const cx = X[i];
+      const cy = Y[i];
+      const k = slack[i];
+      if (k) {
+        const bx = i + 1 < n ? X[i + 1] : x0;
+        const by = i + 1 < n ? Y[i + 1] : y0;
+        X[i] = cx + k * ((ax + bx) / 2 - cx);
+        Y[i] = cy + k * ((ay + by) / 2 - cy);
+      }
+      ax = cx;
+      ay = cy;
+    }
+  }
+}
+
 /** A part's outline with its joints turned (degrees, clockwise), innermost joint first. `whole` turns all of it, last. */
 export function bend(part: Part, turns: Turn[], whole?: Turn): string {
   shapes ??= build();
-  const { n, x, y, w } = shapes[part];
+  const { n, x, y, w, soft } = shapes[part];
   const X = new Array<number>(n);
   const Y = new Array<number>(n);
   const rad = turns.map((t) => (t.deg * Math.PI) / 180);
+  // The drawn curves suit the drawn pose: straighten a knee and they'd ripple.
+  // So near a turned joint the outline is let go slack, more the further it's turned.
+  const slack = new Float64Array(n);
+  turns.forEach((t, j) => {
+    const k = 0.5 * Math.min(1, Math.abs(t.deg) / 40);
+    if (k > 0.01) for (let i = 0; i < n; i++) slack[i] = Math.max(slack[i], k * soft[j][i]);
+  });
   const wc = whole ? Math.cos((whole.deg * Math.PI) / 180) : 1;
   const ws = whole ? Math.sin((whole.deg * Math.PI) / 180) : 0;
   for (let i = 0; i < n; i++) {
@@ -187,14 +235,17 @@ export function bend(part: Part, turns: Turn[], whole?: Turn): string {
       px = cx + dx * c - dy * s;
       py = cy + dx * s + dy * c;
     }
-    if (whole) {
-      const dx = px - whole.at[0];
-      const dy = py - whole.at[1];
-      px = whole.at[0] + dx * wc - dy * ws;
-      py = whole.at[1] + dx * ws + dy * wc;
-    }
     X[i] = px;
     Y[i] = py;
+  }
+  if (turns.some((t) => Math.abs(t.deg) > 1)) relax(X, Y, slack, n);
+  if (whole) {
+    for (let i = 0; i < n; i++) {
+      const dx = X[i] - whole.at[0];
+      const dy = Y[i] - whole.at[1];
+      X[i] = whole.at[0] + dx * wc - dy * ws;
+      Y[i] = whole.at[1] + dx * ws + dy * wc;
+    }
   }
   // one smooth curve through the middles of the sides
   let d = `M${f((X[n - 1] + X[0]) / 2)} ${f((Y[n - 1] + Y[0]) / 2)}`;

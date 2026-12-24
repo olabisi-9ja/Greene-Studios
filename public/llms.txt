@@ -3,18 +3,18 @@
 > Digital design studio. Greene Studios designs and builds brands, websites and apps, one team from the first sketch to launch day.
 
 ## Pages
-- [Home](https://greenstudios.org/): what the studio does, selected work, services, questions
-- [Work](https://greenstudios.org/work): 21 projects, each with its own page (AiPal, Asaph, Comuta, Emily Ville Estate, Strike, Adetayo Studios, Roar, Crypto with Shola, Phay Shot It, Couchlight, Tee-Dan, S.A.F.E., Sentry and more; self-initiated concepts are marked), and live sites
-- [Gallery](https://greenstudios.org/gallery): pictures from all the work on one wall
-- [Services](https://greenstudios.org/services): brand identity, web design, UI/UX, frontend development, motion, product design, web applications, AI integration, design systems, SEO
-- [Pricing](https://greenstudios.org/pricing): packages and smaller jobs
-- [Blueprint](https://greenstudios.org/blueprint): the brand guide: logo, type, colours (HEX, RGB, CMYK), imagery and patterns
-- [Map](https://greenstudios.org/map): every page on the site
-- [Studio](https://greenstudios.org/studio): who we are and how we work
-- [Team](https://greenstudios.org/team): the people at Greene
-- [Journal](https://greenstudios.org/journal): notes on design and building products
-- [Start here](https://greenstudios.org/start): six-question quiz that recommends a starting package
-- [Contact](https://greenstudios.org/contact): send a project brief
+- [Home](https://greenestudios.org/): what the studio does, selected work, services, questions
+- [Work](https://greenestudios.org/work): 21 projects, each with its own page (AiPal, Asaph, Comuta, Emily Ville Estate, Strike, Adetayo Studios, Roar, Crypto with Shola, Phay Shot It, Couchlight, Tee-Dan, S.A.F.E., Sentry and more; self-initiated concepts are marked), and live sites
+- [Gallery](https://greenestudios.org/gallery): pictures from all the work on one wall
+- [Services](https://greenestudios.org/services): brand identity, web design, UI/UX, frontend development, motion, product design, web applications, AI integration, design systems, SEO
+- [Pricing](https://greenestudios.org/pricing): packages and smaller jobs
+- [Blueprint](https://greenestudios.org/blueprint): the brand guide: logo, type, colours (HEX, RGB, CMYK), imagery and patterns
+- [Map](https://greenestudios.org/map): every page on the site
+- [Studio](https://greenestudios.org/studio): who we are and how we work
+- [Team](https://greenestudios.org/team): the people at Greene
+- [Journal](https://greenestudios.org/journal): notes on design and building products
+- [Start here](https://greenestudios.org/start): six-question quiz that recommends a starting package
+- [Contact](https://greenestudios.org/contact): send a project brief
 
 ## Packages (USD; every project is quoted after a short call)
 - Brand Identity: $480, 1 to 3 weeks
@@ -23,5 +23,5 @@
 - Monthly Retainer: $490 a month
 
 ## Contact
-- hello@greenstudios.org
+- hello@greenestudios.org
 - We reply within hours, and always within one working day.
