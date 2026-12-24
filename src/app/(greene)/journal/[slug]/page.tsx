@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JOURNAL_ARTICLES } from "@/lib/data";
 import Pic from "@/components/ui/Pic";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -6,8 +6,7 @@ import Reel from "@/components/scenes/Reel";
 import Pic, { ratioOf } from "@/components/ui/Pic";
 import Rise from "@/components/ui/Rise";
 import { inkOf, kindOf, PROJECTS, PROJECTS_BY_SLUG, type Project } from "@/lib/work";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 

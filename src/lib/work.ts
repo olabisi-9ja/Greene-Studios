@@ -271,12 +271,14 @@ const ENTRIES: Entry[] = [
 ];
 
 const files = Object.keys(IMAGE_DIMS);
-const found = (slug: string, name: RegExp) => files.filter((f) => f.startsWith(`/images/real/${slug}/`) && name.test(f)).sort();
+// pictures are cached for a week by name, so redone ones move to a new folder
+const folder = (slug: string) => (slug === "greene" ? "greene-org" : slug);
+const found = (slug: string, name: RegExp) => files.filter((f) => f.startsWith(`/images/real/${folder(slug)}/`) && name.test(f)).sort();
 
 export const PROJECTS: Project[] = ENTRIES.map((p) => ({
   ...p,
-  wide: `/images/real/${p.slug}/wide.webp`,
-  tall: `/images/real/${p.slug}/tall.webp`,
+  wide: `/images/real/${folder(p.slug)}/wide.webp`,
+  tall: `/images/real/${folder(p.slug)}/tall.webp`,
   pics: [...found(p.slug, /\/\d+\.webp$/), ...found(p.slug, /\/live-mobile(-\d+)?\.webp$/)],
   screens: [...found(p.slug, /\/live-desktop(-\d+)?\.webp$/), ...found(p.slug, /\/s\d+\.webp$/)],
 }));

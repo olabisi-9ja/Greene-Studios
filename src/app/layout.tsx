@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Montserrat, self-hosted and preloaded: the Latin variable file (every
@@ -22,7 +23,7 @@ export const viewport: import("next").Viewport = {
 };
 
 export const metadata: Metadata = {
- metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app"),
+ metadataBase: new URL(SITE_URL),
   title: {
     default: "Greene Studios · Digital Design Studio",
  template: "%s | Greene Studios",

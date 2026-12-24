@@ -11,6 +11,7 @@ import NoiseTexture from "@/components/canvas/NoiseTexture";
 import ScrollProgress from "@/components/animations/ScrollProgress";
 import Reveals from "@/components/scenes/Reveals";
 import PageTransition from "@/components/animations/PageTransition";
+import { EMAIL, SITE_URL } from "@/lib/site";
 
 export default function GreeneLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -26,9 +27,9 @@ export default function GreeneLayout({ children }: { children: React.ReactNode }
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Greene Studios",
-            url: process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app",
-            logo: `${process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app"}/brand/greene-logo.png`,
-            email: "hello@greenestudios.com",
+            url: SITE_URL,
+            logo: `${SITE_URL}/brand/greene-logo.png`,
+            email: EMAIL,
             description:
               "Greene Studios is a digital design studio. We design and build brands, websites and apps, one team from the first sketch to launch day.",
             foundingDate: "2022",

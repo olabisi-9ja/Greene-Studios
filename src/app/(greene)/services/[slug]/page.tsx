@@ -7,6 +7,7 @@ import Price from "@/components/ui/Price";
 import Tile from "@/components/work/Tile";
 import { PROJECTS_BY_SLUG } from "@/lib/work";
 import NextPage from "@/components/home/NextPage";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -57,7 +58,7 @@ export default async function ServicePage({ params }: Props) {
   const service = find((await params).slug);
   if (!service) notFound();
   const others = SERVICES.filter((s) => s.id !== service.id).slice(0, 3);
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://greene-studios.vercel.app";
+  const base = SITE_URL;
 
   return (
     <>

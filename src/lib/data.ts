@@ -1,9 +1,11 @@
+import { EMAIL } from "./site";
+
 // ─── Brand Data ───────────────────────────────────────────────────────────────
 
 export const BRAND = {
  name: "Greene Studios",
  tagline: "We design and build digital experiences that move people.",
- email: "hello@greenestudios.com",
+ email: EMAIL,
  location: "Remote, Available worldwide",
  instagram: "https://instagram.com/greenestudios",
  twitter: "https://twitter.com/greenestudios",
@@ -452,7 +454,7 @@ export const JOURNAL_ARTICLES = [
 export const FAQS = [
  {
  question: "How quickly do you reply?",
- answer: "Within hours, and always within one working day. Send a brief through the contact page or email hello@greenestudios.com.",
+ answer: `Within hours, and always within one working day. Send a brief through the contact page or email ${EMAIL}.`,
  },
  {
  question: "How long does a project take?",

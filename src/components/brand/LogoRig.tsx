@@ -1,115 +1,21 @@
 "use client";
 
-import { forwardRef, useId, useImperativeHandle, useRef } from "react";
-import { RUNNER_D, RUNNER_VIEWBOX } from "./runnerPath";
+import { forwardRef, useImperativeHandle, useRef } from "react";
+import { RUNNER_VIEWBOX } from "./runnerPath";
+import { bend, BODY_D, HEAD_D, HELD_D, JOINT, SHADOW_D } from "./runnerShape";
 
 /**
- * The real Greene logo, cut at its joints so it can run.
+ * The Greene logo as a character that can move.
  *
- * The traced logo path is drawn several times, each copy clipped to one
- * piece: torso (with hips), head, curled arm, clover arm, and for each leg
- * a thigh, a shin and a foot. Pieces hang in a hierarchy
- * (hip → knee → ankle) and turn about joint pivots measured off the logo,
- * so the body bends instead of sliding cut-outs around. Joint discs in the
- * same colour sit under the seams. At pose(REST) every angle is zero and
- * the drawing is exactly the logo.
+ * Standing still it is exactly the drawn logo. In motion its outline bends at
+ * the joints (see runnerShape.ts): one smooth line per limb, never a set of
+ * cut-outs. The upper body leans about the pelvis; whatever the hand holds is
+ * carried by the arm.
  *
  * Coordinates: logo units, viewBox 0 0 693 715, y down.
  */
 
-// ── joints, measured off the logo ─────────────────────────────────────
-const J = {
-  backHip: [272, 505],
-  backKnee: [178, 570],
-  backAnkle: [96, 566],
-  frontHip: [322, 498],
-  frontKnee: [446, 526],
-  frontAnkle: [514, 636],
-  shoulderBack: [328, 384],
-  shoulderFront: [378, 382],
-  neck: [348, 344],
-  hand: [545, 292],
-  pelvis: [300, 500],
-} as const;
-
-// ── pieces ────────────────────────────────────────────────────────────
-// Each limb piece is a rough region (to keep it off its neighbours) cut by
-// half-planes through the joint centres, square to the limb. A round cap the
-// width of the limb sits on every joint, so a bending joint stays round.
-type V = readonly [number, number];
-const unit = (x: number, y: number): V => {
-  const l = Math.hypot(x, y);
-  return [x / l, y / l];
-};
-const dir = (a: readonly number[], b: readonly number[]) => unit(b[0] - a[0], b[1] - a[1]);
-const bis = (u: V, v: V) => unit(u[0] + v[0], u[1] + v[1]);
-const neg = (u: V): V => [-u[0], -u[1]];
-/** Everything on the side of the line through c that n points to. */
-const half = (c: readonly number[], n: V) => {
-  const t: V = [-n[1], n[0]];
-  const P = (k: number, m: number) => `${(c[0] + t[0] * k + n[0] * m).toFixed(1)} ${(c[1] + t[1] * k + n[1] * m).toFixed(1)}`;
-  return `M${P(3000, 0)}L${P(3000, 3000)}L${P(-3000, 3000)}L${P(-3000, 0)}Z`;
-};
-
-const bThigh = dir(J.backHip, J.backKnee);
-const bShin = dir(J.backKnee, J.backAnkle);
-const bFoot = dir(J.backAnkle, [30, 630]);
-const fThigh = dir(J.frontHip, J.frontKnee);
-const fShin = dir(J.frontKnee, J.frontAnkle);
-const fFoot = dir(J.frontAnkle, [635, 585]);
-const bKneeN = bis(bThigh, bShin);
-const bAnkleN = bis(bShin, bFoot);
-const fKneeN = bis(fThigh, fShin);
-const fAnkleN = bis(fShin, fFoot);
-
-const BACK_LEG = "M200 468L312 494L306 532L240 662H0V468Z";
-// the lower edge passes between the foot and the tip of the ground shadow, so
-// no scrap of shadow rides along with the leg
-// and the upper edge starts below the sharp V where the torso meets the thigh
-// (the torso keeps that), so the thigh carries no point of the body with it
-const FRONT_LEG = "M300 466L340 480L354 479L364 472L400 460L693 460V715H478L470 668L404 604L300 530Z";
-
-/** Clip chains: a piece is the intersection of all its regions. */
-const CLIPS: Record<string, string[]> = {
-  // head and scarf part along the gap between them, so neither carries a sliver of the other
-  head: ["M262 222H445V318L392 330L372 350L338 356L333 338L320 340L300 333L280 321L262 318Z"],
-  backArm: ["M95 330H262L280 321L300 333L320 340L333 338L344 346L336 392L298 402L232 470H95Z"],
-  // the left edge leans left as it rises, so the clover's left leaf isn't shaved
-  frontArm: ["M356 352L384 342L470 300L440 0H693V430L470 432L388 420L372 400Z"],
-  /** The same arm with an empty fist: no clover stem above, no nib below. */
-  frontArmBare: ["M356 352L384 342L470 300L508 271L586 271L590 312L572 324L548 328L506 412L470 432L388 420L372 400Z"],
-  torso: [
-    "M326 340L360 352L372 400L388 420L392 448L362 470L354 481L340 483L330 520L296 528L240 506L222 480L250 432L298 402L336 392Z",
-  ],
-  backThigh: [BACK_LEG, half(J.backHip, bThigh), half(J.backKnee, neg(bKneeN))],
-  backShin: [BACK_LEG, half(J.backKnee, bKneeN), half(J.backAnkle, neg(bAnkleN))],
-  backFoot: [BACK_LEG, half(J.backAnkle, bAnkleN)],
-  frontThigh: [FRONT_LEG, half(J.frontHip, fThigh), half(J.frontKnee, neg(fKneeN))],
-  frontShin: [FRONT_LEG, half(J.frontKnee, fKneeN), half(J.frontAnkle, neg(fAnkleN))],
-  frontFoot: [FRONT_LEG, half(J.frontAnkle, fAnkleN)],
-  shadow: ["M90 674H470V715H90Z"],
-};
-
-/**
- * Joint caps: a disc under each seam so a bending joint stays round and its
- * cut faces can't open a crack. The knee and ankle caps sit on the middle of
- * the cut and span all of it (the ankle cuts run through the heel, so
- * they're wide), and are trimmed to the limb as both pieces see it: the logo
- * as drawn, and the logo turned to sit where the piece above the joint is.
- * So a cap fills the limb's own shape across the bend and never bulges past
- * it, and at rest it adds nothing to the logo. The hips keep plain discs, as
- * the torso is there. Cap centres are measured off the logo.
- */
-type Joint = { r: number; at: readonly [number, number]; fit?: true };
-const JOINT = {
-  backHip: { r: 34, at: J.backHip },
-  backKnee: { r: 38, at: [178.1, 570.2], fit: true },
-  backAnkle: { r: 42, at: [93.6, 559.7], fit: true },
-  frontHip: { r: 33, at: J.frontHip },
-  frontKnee: { r: 42, at: [447.3, 524.2], fit: true },
-  frontAnkle: { r: 54, at: [515.9, 630], fit: true },
-} satisfies Record<string, Joint>;
-type JointKey = keyof typeof JOINT;
+const PELVIS = [300, 500] as const;
 
 // ── the run cycle ──────────────────────────────────────────────────────
 // Each leg follows a foot path, in units of its own length, relative to its
@@ -233,7 +139,7 @@ export function runRig(p: number, amount = 1): Rig {
 }
 
 /** Standing tall, feet under the hips. */
-const STAND: Rig = { bt: 55, bk: -30, bf: 42, ft: -79, fk: -32, ff: 10, bob: -62, lean: -16, head: 4, backArm: -18, frontArm: 0, shadow: 1 };
+const STAND: Rig = { bt: 43, bk: -28, bf: 52, ft: -66, fk: -34, ff: -1, bob: -58, lean: -16, head: 4, backArm: -18, frontArm: 0, shadow: 1 };
 
 const POSTURE_SIT = (t: number): Rig => ({
   bt: 140, bk: 56 + 14 * Math.sin(t * 2.4), bf: 42,
@@ -326,7 +232,7 @@ export const POSTURE = {
   /** Cross-legged at a laptop, both hands busy. */
   type: (t: number): Rig => ({ ...POSTURE_CROSS(t), frontArm: 72 + 3 * Math.sin(t * 15), backArm: 62 + 3 * Math.sin(t * 13 + 1), head: 14 }),
   /** Walking with something held overhead (the ladder). */
-  carry: (p: number): Rig => ({ ...runRig(p, 0.45), frontArm: -46, backArm: 150, lean: -4, head: 0 }),
+  carry: (p: number): Rig => ({ ...runRig(p, 0.45), frontArm: -34, lean: -4, head: 0 }),
   /** Steadying a ladder with both hands. */
   brace: (t: number): Rig => ({ ...STAND, frontArm: -18 + 3 * Math.sin(t * 2), backArm: 130, lean: 6, head: -12 }),
   /** A kick: k 0..1 through the swing. */
@@ -354,8 +260,8 @@ export function handPoint(r: Rig): [number, number] {
     const a = (deg * Math.PI) / 180;
     return [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)];
   };
-  let p = turn([552, 296], r.frontArm, J.shoulderFront);
-  p = turn(p, r.lean, J.pelvis);
+  let p = turn([552, 296], r.frontArm, JOINT.shoulderFront);
+  p = turn(p, r.lean, PELVIS);
   return [p[0], p[1] + r.bob];
 }
 
@@ -368,85 +274,97 @@ export type LogoRigHandle = {
   hold: (p: Prop) => void;
 };
 
+/** every angle that changes the outline (lean, bob and shadow only move it) */
+const BENDS = ["bt", "bk", "bf", "ft", "fk", "ff", "head", "backArm", "frontArm", "lean"] as const;
+
+/** Lifting the back arm shuts the gap behind the neck; this fills what's left of it. */
+const pocket = (deg: number) => {
+  const r = Math.min(12, Math.max(0, (deg - 24) * 3));
+  return r ? `M${320 - r} 342a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z` : "";
+};
+
 const rot = (deg: number, [x, y]: readonly number[]) => `rotate(${deg.toFixed(2)} ${x} ${y})`;
 
-const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string; debug?: boolean }>(function LogoRig(
-  { className = "", title, debug = false },
+const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string }>(function LogoRig(
+  { className = "", title },
   ref,
 ) {
-  const uid = useId().replace(/:/g, "");
   const g = {
     bob: useRef<SVGGElement>(null),
     upper: useRef<SVGGElement>(null),
-    head: useRef<SVGGElement>(null),
-    backArm: useRef<SVGGElement>(null),
-    frontArm: useRef<SVGGElement>(null),
-    backThigh: useRef<SVGGElement>(null),
-    backShin: useRef<SVGGElement>(null),
-    backFoot: useRef<SVGGElement>(null),
-    frontThigh: useRef<SVGGElement>(null),
-    frontShin: useRef<SVGGElement>(null),
-    frontFoot: useRef<SVGGElement>(null),
-    shadow: useRef<SVGGElement>(null),
+    shadow: useRef<SVGPathElement>(null),
+    hand: useRef<SVGGElement>(null),
   };
-  /** the turned outline in each fitted cap's clip */
-  const turned = useRef<Partial<Record<JointKey, SVGPathElement | null>>>({});
+  const d = {
+    backLeg: useRef<SVGPathElement>(null),
+    frontLeg: useRef<SVGPathElement>(null),
+    torso: useRef<SVGPathElement>(null),
+    head: useRef<SVGPathElement>(null),
+  };
 
   useImperativeHandle(ref, () => {
-    const set = (r: React.RefObject<SVGGElement | null>, t: string) => r.current?.setAttribute("transform", t);
+    const set = (r: React.RefObject<SVGElement | null>, t: string) => r.current?.setAttribute("transform", t);
+    const draw = (r: React.RefObject<SVGPathElement | null>, path: string) => r.current?.setAttribute("d", path);
     const apply = (r: Rig) => {
-      // SVG rotate is clockwise; a forward swing is counter-clockwise when facing right
-      set(g.backThigh, rot(-r.bt, J.backHip));
-      set(g.backShin, rot(r.bk, J.backKnee));
-      set(g.backFoot, rot(-r.bf, J.backAnkle));
-      set(g.frontThigh, rot(-r.ft, J.frontHip));
-      set(g.frontShin, rot(r.fk, J.frontKnee));
-      set(g.frontFoot, rot(-r.ff, J.frontAnkle));
       set(g.bob, `translate(0 ${r.bob.toFixed(2)})`);
-      set(g.upper, rot(r.lean, J.pelvis));
-      set(g.head, rot(r.head, J.neck));
-      set(g.backArm, rot(r.backArm, J.shoulderBack));
-      set(g.frontArm, rot(r.frontArm, J.shoulderFront));
-      // each fitted cap's outline: the logo turned to sit where the piece above the joint is
-      const turn: Partial<Record<JointKey, string>> = {
-        backKnee: rot(-r.bk, J.backKnee),
-        backAnkle: rot(r.bf, J.backAnkle),
-        frontKnee: rot(-r.fk, J.frontKnee),
-        frontAnkle: rot(r.ff, J.frontAnkle),
-      };
-      for (const k of Object.keys(turn) as JointKey[]) turned.current[k]?.setAttribute("transform", turn[k]!);
+      set(g.upper, rot(r.lean, PELVIS));
+      set(g.hand, rot(r.frontArm, JOINT.shoulderFront));
       set(g.shadow, `translate(280 694) scale(${Math.max(0, r.shadow).toFixed(3)} 1) translate(-280 -694)`);
+      const turned = Math.max(...BENDS.map((k) => Math.abs(r[k])));
+      if (turned < 0.05) {
+        // at rest: the logo itself, as drawn
+        draw(d.torso, BODY_D);
+        draw(d.head, HEAD_D);
+        draw(d.backLeg, "");
+        draw(d.frontLeg, "");
+        return;
+      }
+      // turns are clockwise; a forward swing is counter-clockwise when facing right
+      draw(
+        d.backLeg,
+        bend(
+          "backLeg",
+          [
+            { at: JOINT.backAnkle, deg: -r.bf },
+            { at: JOINT.backKnee, deg: r.bk },
+          ],
+          { at: JOINT.backHip, deg: -r.bt },
+        ),
+      );
+      draw(
+        d.frontLeg,
+        bend(
+          "frontLeg",
+          [
+            { at: JOINT.frontAnkle, deg: -r.ff },
+            { at: JOINT.frontKnee, deg: r.fk },
+          ],
+          { at: JOINT.frontHip, deg: -r.ft },
+        ),
+      );
+      draw(
+        d.torso,
+        bend("torso", [
+          { at: JOINT.shoulderFront, deg: r.frontArm },
+          { at: JOINT.frontHip, deg: -r.ft },
+          { at: JOINT.backHip, deg: -r.bt },
+          { at: PELVIS, deg: r.lean },
+        ]),
+      );
+      draw(
+        d.head,
+        bend("head", [
+          { at: JOINT.neck, deg: r.head },
+          { at: JOINT.shoulderBack, deg: r.backArm },
+        ]) + pocket(r.backArm),
+      );
     };
-    const hold = (p: Prop) => {
-      const root = g.frontArm.current;
-      if (!root) return;
-      root.querySelectorAll<SVGGElement>("[data-prop]").forEach((el) => {
-        el.style.display = el.dataset.prop === p || (el.dataset.prop === "bare" && p !== "clover") ? "" : "none";
+    const hold = (p: Prop) =>
+      g.hand.current?.querySelectorAll<SVGGElement>("[data-prop]").forEach((el) => {
+        el.style.display = el.dataset.prop === p ? "" : "none";
       });
-    };
     return { apply, hold, pose: (p: number, amount = 1) => apply(runRig(p, amount)) };
   });
-
-  const C = (id: keyof typeof CLIPS, tint?: string) =>
-    CLIPS[id].reduceRight<React.ReactNode>(
-      (inner, _r, i) => <g clipPath={`url(#${uid}${id}${i})`}>{inner}</g>,
-      <path d={RUNNER_D} fillRule="evenodd" fill={debug && tint ? tint : undefined} />,
-    );
-  const disc = (k: JointKey) => {
-    const j: Joint = JOINT[k];
-    const circle = (
-      <circle
-        cx={j.at[0]}
-        cy={j.at[1]}
-        r={j.r}
-        clipPath={j.fit ? `url(#${uid}turn${k})` : undefined}
-        fill={debug ? "#111" : undefined}
-        opacity={debug ? 0.35 : undefined}
-      />
-    );
-    // every cap stays inside the logo as its own piece sees it
-    return <g clipPath={`url(#${uid}logo)`}>{circle}</g>;
-  };
 
   return (
     <svg
@@ -458,55 +376,15 @@ const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string; 
       fill="currentColor"
       overflow="visible"
     >
-      <defs>
-        {Object.entries(CLIPS).flatMap(([k, list]) =>
-          list.map((d, i) => (
-            <clipPath key={k + i} id={`${uid}${k}${i}`}>
-              <path d={d} />
-            </clipPath>
-          )),
-        )}
-        <clipPath id={`${uid}logo`}>
-          <path d={RUNNER_D} clipRule="evenodd" />
-        </clipPath>
-        {(Object.keys(JOINT) as JointKey[])
-          .filter((k) => (JOINT[k] as Joint).fit)
-          .map((k) => (
-            <clipPath key={k} id={`${uid}turn${k}`}>
-              <path
-                ref={(el) => {
-                  turned.current[k] = el;
-                }}
-                d={RUNNER_D}
-                clipRule="evenodd"
-              />
-            </clipPath>
-          ))}
-      </defs>
-      <g ref={g.shadow}>{C("shadow")}</g>
+      <path ref={g.shadow} d={SHADOW_D} />
       <g ref={g.bob}>
-        {/* back leg sits behind the body */}
-        <g ref={g.backThigh}>
-          {C("backThigh", "#2563eb")}
-          {disc("backHip")}
-          <g ref={g.backShin}>
-            {C("backShin", "#7c3aed")}
-            {disc("backKnee")}
-            <g ref={g.backFoot}>
-              {C("backFoot", "#db2777")}
-              {disc("backAnkle")}
-            </g>
-          </g>
-        </g>
+        <path ref={d.backLeg} />
+        <path ref={d.frontLeg} />
+        <path ref={d.torso} d={BODY_D} />
         <g ref={g.upper}>
-          <g ref={g.backArm}>{C("backArm", "#f59e0b")}</g>
-          {C("torso", "#0f5132")}
-          <g ref={g.head}>{C("head", "#10b981")}</g>
-          <g ref={g.frontArm}>
-            <g data-prop="clover">{C("frontArm", "#ef4444")}</g>
-            <g data-prop="bare" style={{ display: "none" }}>
-              {C("frontArmBare", "#ef4444")}
-            </g>
+          <path ref={d.head} d={HEAD_D} />
+          <g ref={g.hand}>
+            <path data-prop="clover" d={HELD_D} fillRule="evenodd" />
             {/* props sit in the fist at about (552, 296) */}
             <g data-prop="phone" style={{ display: "none" }}>
               <rect x="526" y="196" width="50" height="92" rx="10" />
@@ -555,18 +433,6 @@ const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string; 
             </g>
             <g data-prop="rod" style={{ display: "none" }}>
               <path d="M520 330L1150 -60" stroke="currentColor" strokeWidth="11" strokeLinecap="round" />
-            </g>
-          </g>
-        </g>
-        <g ref={g.frontThigh}>
-          {C("frontThigh", "#0891b2")}
-          {disc("frontHip")}
-          <g ref={g.frontShin}>
-            {C("frontShin", "#65a30d")}
-            {disc("frontKnee")}
-            <g ref={g.frontFoot}>
-              {C("frontFoot", "#c2410c")}
-              {disc("frontAnkle")}
             </g>
           </g>
         </g>

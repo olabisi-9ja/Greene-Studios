@@ -7,11 +7,11 @@ import { BRAND } from "@/lib/data";
 import { addTick } from "@/lib/scene";
 import { useMotionOff } from "@/lib/motion-pref";
 
-type Pose = "stand" | "carry" | "type" | "look" | "paint" | "read" | "wave";
+type Pose = "stand" | "carry" | "hop" | "look" | "paint" | "read" | "wave";
 
 const MAIN: { label: string; href: string; pose: Pose }[] = [
   { label: "Work", href: "/work", pose: "carry" },
-  { label: "Services", href: "/services", pose: "type" },
+  { label: "Services", href: "/services", pose: "hop" },
   { label: "Pricing", href: "/pricing", pose: "look" },
   { label: "Studio", href: "/studio", pose: "paint" },
   { label: "Journal", href: "/journal", pose: "read" },

@@ -1,0 +1,206 @@
+import { RUNNER_D } from "./runnerPath";
+
+/**
+ * The runner's outline, made bendable.
+ *
+ * The drawn logo is cut into four closed outlines that overlap inside the
+ * body (torso with the clover arm, head with the curled arm, and a whole leg
+ * each), and every point knows how much of each joint's turn it follows. Near a
+ * joint that share eases from 0 to 1, so the outline sweeps round the joint in
+ * an arc: knees, ankles, neck and shoulders stay round at any angle, with no
+ * seams to open.
+ */
+
+type P = readonly [number, number];
+type Shape = { n: number; x: Float64Array; y: Float64Array; w: Float64Array[] };
+export type Turn = { at: P; deg: number };
+
+// the subpaths of RUNNER_D, in the order they're drawn
+const SUB = RUNNER_D.split(/(?=M)/);
+export const SHADOW_D = SUB[0];
+export const BODY_D = SUB[1];
+export const HEAD_D = SUB[2];
+/** Pen nib (with its hole) and clover: what the hand holds. */
+export const HELD_D = SUB.slice(3).join("");
+
+export const JOINT = {
+  backHip: [272, 505],
+  backKnee: [178, 570],
+  backAnkle: [94, 562],
+  frontHip: [322, 494],
+  frontKnee: [446, 526],
+  frontAnkle: [514, 636],
+  shoulderBack: [318, 371],
+  shoulderFront: [380, 383],
+  neck: [350, 344],
+} as const satisfies Record<string, P>;
+
+/** A drawn outline as points: close together on tight curves, further apart on long ones. */
+function sample(d: string): P[] {
+  const nums = (d.match(/-?[\d.]+/g) ?? []).map(Number);
+  const out: P[] = [];
+  for (let i = 2; i + 5 < nums.length; i += 6) {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = nums.slice(i - 2, i + 6);
+    const len = Math.hypot(x1 - x0, y1 - y0) + Math.hypot(x2 - x1, y2 - y1) + Math.hypot(x3 - x2, y3 - y2);
+    const n = Math.max(2, Math.ceil(len / 5));
+    for (let k = 0; k < n; k++) {
+      const t = k / n;
+      const u = 1 - t;
+      const b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+      out.push([b[0] * x0 + b[1] * x1 + b[2] * x2 + b[3] * x3, b[0] * y0 + b[1] * y1 + b[2] * y2 + b[3] * y3]);
+    }
+  }
+  return out;
+}
+
+const near = (pts: P[], [x, y]: P) => {
+  let best = 0;
+  pts.forEach((p, i) => {
+    if (Math.hypot(p[0] - x, p[1] - y) < Math.hypot(pts[best][0] - x, pts[best][1] - y)) best = i;
+  });
+  return best;
+};
+
+/** The outline from the point nearest a round to the point nearest b. */
+function run(pts: P[], a: P, b: P): P[] {
+  const i = near(pts, a);
+  const j = near(pts, b);
+  return i <= j ? pts.slice(i, j + 1) : [...pts.slice(i), ...pts.slice(0, j + 1)];
+}
+
+/** The arc of a circle from a to b, turning clockwise on screen: the hidden round end of a limb. */
+function cap(c: P, a: P, b: P): P[] {
+  const a0 = Math.atan2(a[1] - c[1], a[0] - c[0]);
+  let a1 = Math.atan2(b[1] - c[1], b[0] - c[0]);
+  while (a1 <= a0) a1 += 2 * Math.PI;
+  const r0 = Math.hypot(a[0] - c[0], a[1] - c[1]);
+  const r1 = Math.hypot(b[0] - c[0], b[1] - c[1]);
+  const n = 12;
+  return Array.from({ length: n - 1 }, (_, k) => {
+    const t = (k + 1) / n;
+    const r = r0 + (r1 - r0) * t;
+    return [c[0] + r * Math.cos(a0 + (a1 - a0) * t), c[1] + r * Math.sin(a0 + (a1 - a0) * t)] as const;
+  });
+}
+
+const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+
+/**
+ * A closed shape with one weight list per joint. `up` and `down` are where a
+ * weight rises to 1 and falls back to 0 along the outline: [middle, half-length].
+ */
+type Ramp = { up: [P, number]; down: [P, number] };
+function shape(pts: P[], ramps: Ramp[]): Shape {
+  const along = [0];
+  for (let i = 1; i < pts.length; i++) along.push(along[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const w = ramps.map(({ up, down }) => {
+    const u = along[near(pts, up[0])];
+    const v = along[near(pts, down[0])];
+    const rise = (s: number) => ease((s - u + up[1]) / (2 * up[1]));
+    const fall = (s: number) => ease((v + down[1] - s) / (2 * down[1]));
+    // a stretch that runs over the outline's start is on at both ends
+    return Float64Array.from(along, (s) => (u < v ? rise(s) * fall(s) : Math.max(rise(s), fall(s))));
+  });
+  return { n: pts.length, x: Float64Array.from(pts, (p) => p[0]), y: Float64Array.from(pts, (p) => p[1]), w };
+}
+
+function build() {
+  const body = sample(BODY_D);
+  const head = sample(HEAD_D);
+
+  // points on a hip's disc, square to its thigh: where the hidden round end starts and stops
+  const f0: P = [326, 476];
+  const f1: P = [318, 511];
+  const b0: P = [287, 527];
+  const b1: P = [257, 483];
+
+  return {
+    /** joints, in turning order: ankle, knee, hip (the hip turns everything) */
+    frontLeg: shape(
+      [f0, ...run(body, [384, 471.5], [345, 517]), f1, ...cap(JOINT.frontHip, f1, f0)],
+      [
+        { up: [[545, 608], 14], down: [[482, 653], 22] },
+        { up: [[487, 501], 44], down: [[425, 558], 40] },
+      ],
+    ),
+    backLeg: shape(
+      [b0, ...run(body, [262, 556], [214, 507]), b1, ...cap(JOINT.backHip, b1, b0)],
+      [
+        { up: [[88, 583], 18], down: [[92, 530], 24] },
+        { up: [[196, 601], 40], down: [[163, 538], 40] },
+      ],
+    ),
+    /**
+     * Everything between the limbs: from the belly down over the front thigh,
+     * back along the underside, over the back thigh and up to the shoulder and
+     * arm. It reaches halfway down both thighs and stretches with them, so the
+     * hips have no seam. Turns: the arm, front hip, back hip, then the lean.
+     */
+    torso: shape(
+      [...run(body, [366, 446], [418, 480]), ...run(body, [396, 531], [228, 574]), ...run(body, [193, 526], [368, 442])],
+      [
+        { up: [[388, 360], 26], down: [[394, 408], 12] },
+        { up: [[346, 478], 16], down: [[333, 516], 30] },
+        { up: [[284, 541], 30], down: [[236, 477], 34] },
+        { up: [[236, 477], 34], down: [[346, 478], 16] },
+      ],
+    ),
+    /** the head's turn, then the curled arm's */
+    head: shape(rotateTo(head, [345, 372]), [
+      { up: [[318, 330], 12], down: [[374, 340], 22] },
+      { up: [[318, 393], 24], down: [[300, 346], 16] },
+    ]),
+  };
+}
+
+/** Start the closed outline at the point nearest p. */
+function rotateTo(pts: P[], p: P): P[] {
+  const i = near(pts, p);
+  return [...pts.slice(i), ...pts.slice(0, i)];
+}
+
+let shapes: ReturnType<typeof build> | null = null;
+export type Part = keyof ReturnType<typeof build>;
+
+const f = (v: number) => Math.round(v * 10) / 10;
+
+/** A part's outline with its joints turned (degrees, clockwise), innermost joint first. `whole` turns all of it, last. */
+export function bend(part: Part, turns: Turn[], whole?: Turn): string {
+  shapes ??= build();
+  const { n, x, y, w } = shapes[part];
+  const X = new Array<number>(n);
+  const Y = new Array<number>(n);
+  const rad = turns.map((t) => (t.deg * Math.PI) / 180);
+  const wc = whole ? Math.cos((whole.deg * Math.PI) / 180) : 1;
+  const ws = whole ? Math.sin((whole.deg * Math.PI) / 180) : 0;
+  for (let i = 0; i < n; i++) {
+    let px = x[i];
+    let py = y[i];
+    for (let j = 0; j < turns.length; j++) {
+      const k = w[j][i];
+      if (!k || !rad[j]) continue;
+      const c = Math.cos(rad[j] * k);
+      const s = Math.sin(rad[j] * k);
+      const [cx, cy] = turns[j].at;
+      const dx = px - cx;
+      const dy = py - cy;
+      px = cx + dx * c - dy * s;
+      py = cy + dx * s + dy * c;
+    }
+    if (whole) {
+      const dx = px - whole.at[0];
+      const dy = py - whole.at[1];
+      px = whole.at[0] + dx * wc - dy * ws;
+      py = whole.at[1] + dx * ws + dy * wc;
+    }
+    X[i] = px;
+    Y[i] = py;
+  }
+  // one smooth curve through the middles of the sides
+  let d = `M${f((X[n - 1] + X[0]) / 2)} ${f((Y[n - 1] + Y[0]) / 2)}`;
+  for (let i = 0; i < n; i++) {
+    const k = (i + 1) % n;
+    d += `Q${f(X[i])} ${f(Y[i])} ${f((X[i] + X[k]) / 2)} ${f((Y[i] + Y[k]) / 2)}`;
+  }
+  return `${d}Z`;
+}

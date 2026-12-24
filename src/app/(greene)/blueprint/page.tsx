@@ -1,3 +1,4 @@
+import { DOMAIN, EMAIL, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Copy from "@/components/blueprint/Copy";
@@ -294,7 +295,7 @@ export default function BlueprintPage() {
           ].map((src) => (
             <figure key={src} className="m-0 break-inside-avoid">
               <Pic src={src} alt="" sizes="(min-width: 1024px) 300px, 45vw" className="block h-auto w-full rounded-[8px]" />
-              <Copy value={`https://greene-studios.vercel.app${src}`} label="picture link" className="mt-2 text-sm">
+              <Copy value={`${SITE_URL}${src}`} label="picture link" className="mt-2 text-sm">
                 Copy link
               </Copy>
             </figure>
@@ -369,8 +370,8 @@ export default function BlueprintPage() {
             <div className="flex aspect-[85/55] flex-col justify-between rounded-[8px] bg-[#FAFAF7] p-6 text-[#1A1A1A] shadow-[inset_0_0_0_1px_var(--brand-border)]">
               <p className="text-sm font-normal">Digital Design Studio</p>
               <div className="text-sm">
-                <p className="font-semibold">hello@greenestudios.com</p>
-                <p className="font-normal">greene-studios.vercel.app</p>
+                <p className="font-semibold">{EMAIL}</p>
+                <p className="font-normal">{DOMAIN}</p>
               </div>
             </div>
           </div>
@@ -389,7 +390,7 @@ export default function BlueprintPage() {
         }
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {["/images/real/greene/01.webp", "/images/real/greene/02.webp"].map((src) => (
+          {["/images/real/greene-org/01.webp", "/images/real/greene-org/02.webp"].map((src) => (
             <Pic key={src} src={src} alt="Greene social post" sizes="(min-width: 1024px) 300px, 90vw" className="block h-auto w-full rounded-[8px]" />
           ))}
         </div>

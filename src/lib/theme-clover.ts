@@ -8,9 +8,18 @@ import { CLOVER } from "@/components/scenes/clover";
  */
 
 // the clover's outline around its own centre, one unit from middle to edge
-const POINTS = CLOVER.slice(1, -1)
+const CORNERS = CLOVER.slice(1, -1)
   .split("L")
   .map((p) => p.split(" ").map((v) => (Number(v) - 50) / 48));
+// it ends up many screens wide, so the straight steps between points are
+// curved (Catmull-Rom) or they'd show as facets
+const POINTS = CORNERS.flatMap((p1, i) => {
+  const at = (k: number) => CORNERS[(i + k + CORNERS.length) % CORNERS.length];
+  const [p0, p2, p3] = [at(-1), at(1), at(2)];
+  return [0, 1 / 3, 2 / 3].map((t) =>
+    [0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t * t * t)),
+  );
+});
 
 function clover(x: number, y: number, r: number, turn: number) {
   const c = Math.cos(turn);

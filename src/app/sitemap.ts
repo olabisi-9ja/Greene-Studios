@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next'
 import { JOURNAL_ARTICLES, SERVICES } from '@/lib/data'
 import { PROJECTS } from '@/lib/work'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greene-studios.vercel.app'
+  const baseUrl = SITE_URL
 
   const projects = PROJECTS.map((p) => ({
     url: `${baseUrl}/work/${p.slug}`,
