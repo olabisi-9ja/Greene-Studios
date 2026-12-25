@@ -63,7 +63,7 @@ function along(q: number, ground: number): [number, number, number] {
   return [cr(p0[1], p1[1], p2[1], p3[1]), cr(y(p0), y(p1), y(p2), y(p3)), cr(p0[3], p1[3], p2[3], p3[3])];
 }
 
-/** ground: ankle height on the ground, logo units. Both legs share the same bones and the same ground line. */
+/** ground: ankle height on the ground, logo units. The bones match; the back foot hangs lower from its ankle, so its line is higher and both soles land level. */
 type LegDef = { hip: readonly number[]; knee: readonly number[]; ankle: readonly number[]; ground: number };
 const len = (a: readonly number[], b: readonly number[]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const deg = (dx: number, dy: number) => (Math.atan2(dx, dy) * 180) / Math.PI; // from straight down, + forward
@@ -87,15 +87,15 @@ function solve(leg: LegDef, q: number, bob: number): [number, number, number] {
   return [thigh, 180 - beta, foot];
 }
 
-const BACK: LegDef = { hip: [284, 505], knee: [188.6, 571], ankle: [91.7, 566.2], ground: 648 };
-const FRONT: LegDef = { hip: [322, 498], knee: [435.2, 523.6], ankle: [486.2, 606.1], ground: 648 };
+const BACK: LegDef = { hip: [284, 505], knee: [188.6, 571], ankle: [91.7, 566.2], ground: 639 };
+const FRONT: LegDef = { hip: [322, 498], knee: [435.2, 523.6], ankle: [486.2, 606.1], ground: 673 };
 
 /** Linger in the two long strides (the logo and its mirror), pass quickly under the body. */
 const warp = (p: number) => p - (0.5 * Math.sin(4 * Math.PI * (p - REST))) / (4 * Math.PI);
 
 // + = lower. The body rides highest as the legs pass under it and lowest in the long strides,
-// which keeps the logo's long near leg from folding into a crouch.
-const bobAt = (p: number) => -24 * Math.cos(4 * Math.PI * (p - 0.16));
+// but never so high that a planted leg runs out of reach.
+const bobAt = (p: number) => -14 * Math.cos(4 * Math.PI * (p - 0.16));
 const BACK_REST = solve(BACK, REST, bobAt(REST) - bobAt(REST));
 const FRONT_REST = solve(FRONT, REST + 0.5, 0);
 
@@ -139,7 +139,7 @@ export function runRig(p: number, amount = 1): Rig {
 }
 
 /** Standing tall, feet under the hips. */
-const STAND: Rig = { bt: 43, bk: -28, bf: 52, ft: -66, fk: -34, ff: -1, bob: -58, lean: -16, head: 4, backArm: -18, frontArm: 0, shadow: 1 };
+const STAND: Rig = { bt: 44, bk: -4, bf: 65, ft: -66, fk: -34, ff: -1, bob: -44, lean: -16, head: 4, backArm: -18, frontArm: 0, shadow: 1 };
 
 const POSTURE_SIT = (t: number): Rig => ({
   bt: 140, bk: 56 + 14 * Math.sin(t * 2.4), bf: 42,
