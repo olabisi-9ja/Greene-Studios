@@ -272,7 +272,8 @@ const ENTRIES: Entry[] = [
 
 const files = Object.keys(IMAGE_DIMS);
 // pictures are cached for a week by name, so redone ones move to a new folder
-const folder = (slug: string) => (slug === "greene" ? "greene-org" : slug);
+const FOLDER: Record<string, string> = { greene: "greene-org", sentry: "sentry-2" };
+const folder = (slug: string) => FOLDER[slug] ?? slug;
 const found = (slug: string, name: RegExp) => files.filter((f) => f.startsWith(`/images/real/${folder(slug)}/`) && name.test(f)).sort();
 
 export const PROJECTS: Project[] = ENTRIES.map((p) => ({
