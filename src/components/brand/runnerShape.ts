@@ -24,12 +24,12 @@ export const HEAD_D = SUB[2];
 export const HELD_D = SUB.slice(3).join("");
 
 export const JOINT = {
-  backHip: [272, 505],
-  backKnee: [178, 570],
-  backAnkle: [94, 562],
+  backHip: [284, 505],
+  backKnee: [187, 571],
+  backAnkle: [91, 562],
   frontHip: [322, 494],
-  frontKnee: [446, 526],
-  frontAnkle: [514, 636],
+  frontKnee: [434, 522],
+  frontAnkle: [487, 608],
   shoulderBack: [318, 371],
   shoulderFront: [380, 383],
   neck: [350, 344],
@@ -135,17 +135,17 @@ function build() {
   return {
     /** joints, in turning order: ankle, knee, hip (the hip turns everything) */
     frontLeg: shape(
-      [f0, ...run(body, [384, 471.5], [345, 517]), f1, ...cap(JOINT.frontHip, f1, f0)],
+      [f0, ...run(body, [374.6, 471.1], [333, 517.6]), f1, ...cap(JOINT.frontHip, f1, f0)],
       [
-        { up: [[545, 608], 14], down: [[482, 653], 22] },
-        { up: [[487, 501], 44], down: [[425, 558], 40] },
+        { up: [[515.5, 583.4], 14], down: [[459.3, 622.8], 22] },
+        { up: [[475.1, 496.9], 44], down: [[412.7, 552.1], 40] },
       ],
     ),
     backLeg: shape(
-      [b0, ...run(body, [262, 556], [214, 507]), b1, ...cap(JOINT.backHip, b1, b0)],
+      [b0, ...run(body, [273, 556.4], [225.3, 507.4]), b1, ...cap(JOINT.backHip, b1, b0)],
       [
-        { up: [[88, 583], 18], down: [[92, 530], 24] },
-        { up: [[196, 601], 40], down: [[163, 538], 40] },
+        { up: [[83.7, 585], 18], down: [[88.2, 526.7], 24] },
+        { up: [[206.5, 601.9], 40], down: [[170.4, 538.7], 40] },
       ],
     ),
     /**
@@ -155,12 +155,12 @@ function build() {
      * hips have no seam. Turns: the arm, front hip, back hip, then the lean.
      */
     torso: shape(
-      [...run(body, [366, 446], [418, 480]), ...run(body, [396, 531], [228, 574]), ...run(body, [193, 526], [368, 442])],
+      [...run(body, [363.1, 446.3], [408.1, 478.5]), ...run(body, [385.6, 529.8], [239, 574.6]), ...run(body, [203.6, 526.6], [365.8, 442.3])],
       [
         { up: [[388, 360], 26], down: [[394, 408], 12] },
-        { up: [[346, 478], 16], down: [[333, 516], 30], give: GIVE },
-        { up: [[284, 541], 30], down: [[236, 477], 34], give: GIVE },
-        { up: [[236, 477], 34], down: [[346, 478], 16], give: GIVE },
+        { up: [[335.4, 478.7], 16], down: [[322, 516.8], 30], give: GIVE },
+        { up: [[290.7, 541.4], 30], down: [[244.9, 477.2], 34], give: GIVE },
+        { up: [[244.9, 477.2], 34], down: [[335.4, 478.7], 16], give: GIVE },
       ],
     ),
     /** the head's turn, then the curled arm's */
