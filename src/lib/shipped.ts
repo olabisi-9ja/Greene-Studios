@@ -37,7 +37,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "crypto-with-shola",
     name: "Crypto with Shola",
-    url: "https://crypto-with-shola.vercel.app/",
+    url: "https://shola.greenestudios.org/",
     summary: "Creator site for a crypto educator.",
     tags: ["Brand", "Web design"],
     platform: "Vercel",
@@ -45,7 +45,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "adetayo-studios",
     name: "Adetayo Studios",
-    url: "https://adetayo-studios.vercel.app/",
+    url: "https://adetayo.greenestudios.org/",
     summary: "Studio site.",
     tags: ["Brand", "Web design"],
     platform: "Vercel",
@@ -53,7 +53,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "self-made-socials",
     name: "Self Made Socials",
-    url: "https://self-made-socials.vercel.app/",
+    url: "https://selfmade.greenestudios.org/",
     summary: "Site for a social media agency.",
     tags: ["Web design", "Agency"],
     platform: "Vercel",
@@ -61,7 +61,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "phay-shot-it",
     name: "Phay Shot It",
-    url: "https://phay-shot-it.vercel.app/",
+    url: "https://phay.greenestudios.org/",
     summary: "Photographer's portfolio.",
     tags: ["Portfolio", "Web design"],
     platform: "Vercel",
@@ -69,7 +69,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "akpaka",
     name: "Akpaka",
-    url: "https://akpaka-ng.vercel.app/",
+    url: "https://akpaka.greenestudios.org/",
     summary: "Site for a lifestyle brand.",
     tags: ["Brand", "Web design"],
     platform: "Vercel",
@@ -77,7 +77,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "nelson-bay",
     name: "Nelson Bay",
-    url: "https://nelson-bay.vercel.app/",
+    url: "https://nelson.greenestudios.org/",
     summary: "Brand site.",
     tags: ["Brand", "Web design"],
     platform: "Vercel",
@@ -85,7 +85,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "tee-dan",
     name: "Tee Dan",
-    url: "https://tee-dan.vercel.app/",
+    url: "https://teedan.greenestudios.org/",
     summary: "Brand site.",
     tags: ["Brand", "Web design"],
     platform: "Vercel",
@@ -93,7 +93,7 @@ export const SHIPPED: ShippedProject[] = [
   {
     slug: "str-ke",
     name: "Strke",
-    url: "https://str-ke.vercel.app/",
+    url: "https://strike.greenestudios.org/",
     summary: "Web project.",
     tags: ["Web design"],
     platform: "Vercel",
