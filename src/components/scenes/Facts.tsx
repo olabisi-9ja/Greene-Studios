@@ -1,10 +1,11 @@
 "use client";
 
 import { useCurrency } from "@/lib/context/CurrencyContext";
+import { PACKAGES } from "@/lib/offer";
 
 /** The plain facts of working with us. Every number is from the offer itself. */
 const FACTS: { label: string; value?: string; usd?: number }[] = [
-  { label: "Brand identity, starting price", usd: 480 },
+  { label: "Brand identity, starting price", usd: PACKAGES.find((p) => p.id === "identity")!.priceUsd },
   { label: "Ways to work with us", value: "4" },
   { label: "Weeks to launch a website", value: "1–3" },
   { label: "Revision rounds included", value: "2" },

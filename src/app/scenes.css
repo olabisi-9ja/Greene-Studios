@@ -239,8 +239,9 @@ html.motion .g-sheet { position: sticky; top: var(--stick, 0); }
 .g-facts > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; border-top: 1px solid var(--brand-border); padding: clamp(18px, 2vw, 32px) 0 clamp(10px, 1.2vw, 18px); }
 .g-facts > div:last-child { border-bottom: 1px solid var(--brand-border); }
 .g-facts dt { max-width: 18ch; padding-bottom: 0.35em; font-size: var(--text-title); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; }
-.g-facts dd { display: flex; margin: 0; overflow: hidden; font-size: min(clamp(4rem, 14vw, 14rem), calc(56vw / (var(--len) * 0.62))); font-weight: 600; letter-spacing: -0.07em; line-height: 0.92; color: var(--logo); font-variant-numeric: tabular-nums; }
-.g-odo { display: inline-block; height: 0.92em; overflow: hidden; }
+.g-facts dd { display: flex; margin: 0; padding-right: 0.08em; overflow: hidden; font-size: min(clamp(4rem, 14vw, 14rem), calc(56vw / (var(--len) * 0.62))); font-weight: 600; letter-spacing: -0.07em; line-height: 0.92; color: var(--logo); font-variant-numeric: tabular-nums; }
+/* the tight letter-spacing makes each box narrower than its figure: this gives the edge back, so nothing is cut off */
+.g-odo { display: inline-block; height: 0.92em; padding-right: 0.08em; margin-right: -0.08em; overflow: hidden; }
 .g-odo b { display: block; font-weight: inherit; transform: translateY(calc(var(--d) * -0.92em)); transition: transform 1.8s var(--g-ease); }
 .g-odo b span { display: block; height: 0.92em; line-height: 0.92em; }
 html.motion .g-facts dd:not([data-seen]) .g-odo b { transform: none; }

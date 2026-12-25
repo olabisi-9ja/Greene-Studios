@@ -56,7 +56,7 @@ export const PACKAGES: {
     name: "Brand Identity",
     pitch: "For new businesses, and ones that have outgrown the logo they started with.",
     outcome: "A distinctive logo and visual system, ready to use everywhere the business shows up.",
-    priceUsd: 480,
+    priceUsd: 200,
     timeline: "1 – 3 weeks",
     includes: [
       "Logo suite and marks",
