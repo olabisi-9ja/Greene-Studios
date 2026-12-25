@@ -63,7 +63,7 @@ function along(q: number, ground: number): [number, number, number] {
   return [cr(p0[1], p1[1], p2[1], p3[1]), cr(y(p0), y(p1), y(p2), y(p3)), cr(p0[3], p1[3], p2[3], p3[3])];
 }
 
-/** ground: ankle height on the ground, logo units. The near leg is drawn longer, so it lands lower (perspective). */
+/** ground: ankle height on the ground, logo units. Both legs share the same bones and the same ground line. */
 type LegDef = { hip: readonly number[]; knee: readonly number[]; ankle: readonly number[]; ground: number };
 const len = (a: readonly number[], b: readonly number[]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const deg = (dx: number, dy: number) => (Math.atan2(dx, dy) * 180) / Math.PI; // from straight down, + forward
@@ -87,8 +87,8 @@ function solve(leg: LegDef, q: number, bob: number): [number, number, number] {
   return [thigh, 180 - beta, foot];
 }
 
-const BACK: LegDef = { hip: [272, 505], knee: [178, 570], ankle: [96, 566], ground: 652 };
-const FRONT: LegDef = { hip: [322, 498], knee: [446, 526], ankle: [514, 636], ground: 676 };
+const BACK: LegDef = { hip: [284, 505], knee: [188.6, 571], ankle: [91.7, 566.2], ground: 648 };
+const FRONT: LegDef = { hip: [322, 498], knee: [435.2, 523.6], ankle: [486.2, 606.1], ground: 648 };
 
 /** Linger in the two long strides (the logo and its mirror), pass quickly under the body. */
 const warp = (p: number) => p - (0.5 * Math.sin(4 * Math.PI * (p - REST))) / (4 * Math.PI);
@@ -309,7 +309,7 @@ const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string }
       set(g.bob, `translate(0 ${r.bob.toFixed(2)})`);
       set(g.upper, rot(r.lean, PELVIS));
       set(g.hand, rot(r.frontArm, JOINT.shoulderFront));
-      set(g.shadow, `translate(280 694) scale(${Math.max(0, r.shadow).toFixed(3)} 1) translate(-280 -694)`);
+      set(g.shadow, `translate(280 682) scale(${Math.max(0, r.shadow).toFixed(3)} 1) translate(-280 -682)`);
       const turned = Math.max(...BENDS.map((k) => Math.abs(r[k])));
       if (turned < 0.05) {
         // at rest: the logo itself, as drawn
