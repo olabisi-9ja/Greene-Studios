@@ -73,7 +73,7 @@ export const PACKAGES: {
     name: "Website",
     pitch: "A site that explains what you do clearly and gets people to act.",
     outcome: "A fast, custom website that explains what you do in one look and turns visitors into enquiries.",
-    priceUsd: 690,
+    priceUsd: 500,
     timeline: "1 – 3 weeks",
     includes: [
       "Custom design, up to 6 pages",
@@ -90,7 +90,7 @@ export const PACKAGES: {
     name: "Product Build",
     pitch: "For startups that need a web or mobile product built properly, start to launch.",
     outcome: "A working web or mobile product, designed and engineered by one team, live in the stores.",
-    priceUsd: 2000,
+    priceUsd: 1200,
     priceFrom: true,
     timeline: "2 – 4 months",
     note: "Best for MVPs and rebuilds",
