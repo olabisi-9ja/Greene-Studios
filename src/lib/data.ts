@@ -31,7 +31,7 @@ export const SERVICES = [
  "Clickable prototype"
  ],
  href: "/services/web-design",
- fromUsd: 690,
+ fromUsd: 500,
  whatIsIt: "Your website is often the first proper look someone gets at your business. We design it so a visitor understands what you offer quickly, trusts you, and knows how to get in touch.",
  whoItsFor: [
  "Businesses launching something new",
@@ -193,7 +193,7 @@ export const SERVICES = [
  "Hosting and deployment"
  ],
  href: "/services/web-applications",
- fromUsd: 2000,
+ fromUsd: 1200,
  whatIsIt: "A web application is software people use in the browser, like a dashboard, a booking system or a platform. We build all of it, from how the data is stored to the screens people use.",
  whoItsFor: [
  "Startups that need a first version built well",
