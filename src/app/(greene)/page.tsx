@@ -13,7 +13,7 @@ import { HERO_FIRST } from "@/lib/hero-words";
 /**
  * Homepage. The hero draws back as an endless row of projects slides up over
  * it; then the tools, the sketch that ends up in a pocket, who
- * we are, what we do as four sheets, the numbers, questions, and the next
+ * we are, what we do as five sheets, the numbers, questions, and the next
  * step. The footer carries the globe.
  */
 export default function HomePage() {
