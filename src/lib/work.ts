@@ -179,7 +179,7 @@ const ENTRIES: Entry[] = [
     line: "A safety dashboard and SOS app, built for quick decisions.",
     about: "Security teams watch the dashboard; people in trouble press one button on their phone. Both had to be clear under pressure.",
     made: ["Web dashboard", "Mobile SOS app", "Design system"],
-    url: "https://safe.greenestudios.org/",
+    url: "https://safe-kwasu.vercel.app/",
   },
   {
     slug: "sentry",
