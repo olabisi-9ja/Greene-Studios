@@ -6,8 +6,12 @@ import { PlateLink } from "@/components/ui/Tag";
 /** Who we are, in one sentence. */
 export function Statement() {
   return (
-    <section className="g-pad grid gap-10 py-28 sm:py-44 lg:grid-cols-2">
-      <div className="lg:col-start-2">
+    <section className="g-pad grid items-center gap-10 py-28 sm:py-44 lg:grid-cols-2">
+      {/* wide screens only: on a phone the sentence fills the width by itself */}
+      <div className="pointer-events-none hidden lg:block" aria-hidden="true">
+        <BrandLottie name="studio" className="mx-auto aspect-square w-[min(620px,88%)]" />
+      </div>
+      <div>
         <p data-in="" className="max-w-[26ch] text-[clamp(1.5rem,2.9vw,2.75rem)] font-semibold leading-[1.22] tracking-[-0.035em]">
           Greene Studios designs and builds brands, print, websites and apps. One team from the first sketch to launch day, so nothing gets lost between design and code.
         </p>
