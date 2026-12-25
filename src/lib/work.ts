@@ -91,7 +91,7 @@ const ENTRIES: Entry[] = [
     line: "Heavyweight streetwear, built for concrete.",
     about: "A clothing label with a hard edge. The wordmark, the apparel graphics and an online store that feels like the clothes.",
     made: ["Wordmark", "Apparel graphics", "E-commerce website"],
-    url: "https://str-ke.vercel.app/",
+    url: "https://strike.greenestudios.org/",
   },
   {
     slug: "adetayo",
@@ -102,7 +102,7 @@ const ENTRIES: Entry[] = [
     line: "An artist's studio, hung like an exhibition.",
     about: "Portraits in red, violet and gold, on a site that gets out of their way. The work comes first, then the process, then the artist.",
     made: ["Website design and build", "Gallery", "Studio journal"],
-    url: "https://adetayo-studios.vercel.app/",
+    url: "https://adetayo.greenestudios.org/",
   },
   {
     slug: "roar",
@@ -123,7 +123,7 @@ const ENTRIES: Entry[] = [
     line: "Live trading and mentorship, without the hype.",
     about: "A crypto educator's home online: lessons, signals and a community to join. Warm, plain and easy to trust.",
     made: ["CWS mark", "Website", "Membership pages"],
-    url: "https://crypto-with-shola.vercel.app/",
+    url: "https://shola.greenestudios.org/",
   },
   {
     slug: "phay",
@@ -134,7 +134,7 @@ const ENTRIES: Entry[] = [
     line: "A photographer's site where every picture gets the whole screen.",
     about: "Portraits, moments, culture and style. The pictures run edge to edge and the words stay small, so nothing competes with the faces.",
     made: ["Website design and build", "Photo stories", "Booking"],
-    url: "https://phay-shot-it.vercel.app/",
+    url: "https://phay.greenestudios.org/",
   },
   {
     slug: "payvault",
@@ -146,7 +146,7 @@ const ENTRIES: Entry[] = [
     line: "A secure fintech brand that looks as safe as it is.",
     about: "Payments that keep working when the network does not. A shield mark, a strict type system and a site built around trust.",
     made: ["Logo", "Website design", "Brand applications"],
-    url: "https://payvault-phi.vercel.app/",
+    url: "https://payvault.greenestudios.org/",
   },
   {
     slug: "couchlight",
@@ -168,7 +168,7 @@ const ENTRIES: Entry[] = [
     line: "Solar and backup power, by day and by night.",
     about: "One switch turns the page from day to night and shows what the system does for you. Then it works out what your own home or business needs.",
     made: ["Website design and build", "Day and night mode", "Assessment tool"],
-    url: "https://tee-dan.vercel.app/",
+    url: "https://teedan.greenestudios.org/",
   },
   {
     slug: "safe",
@@ -179,7 +179,7 @@ const ENTRIES: Entry[] = [
     line: "A safety dashboard and SOS app, built for quick decisions.",
     about: "Security teams watch the dashboard; people in trouble press one button on their phone. Both had to be clear under pressure.",
     made: ["Web dashboard", "Mobile SOS app", "Design system"],
-    url: "https://safe-kwasu.vercel.app/",
+    url: "https://safe.greenestudios.org/",
   },
   {
     slug: "sentry",
