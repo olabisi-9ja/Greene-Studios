@@ -125,7 +125,7 @@ export const PACKAGES: {
 ];
 
 export const ADD_ONS = [
-  { name: "Logo only", usd: 280 },
+  { name: "Logo only", usd: 80 },
   { name: "Landing page", usd: 350 },
   { name: "Pitch deck", usd: 220 },
   { name: "Social media kit", usd: 150 },
