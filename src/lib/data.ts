@@ -85,7 +85,7 @@ export const SERVICES = [
  "Brand guidelines"
  ],
  href: "/services/branding",
- fromUsd: 480,
+ fromUsd: 200,
  whatIsIt: "Your brand is how people recognise and remember you. We work out who you're for and how you want to come across, then turn that into a logo, colours, type and a tone that fit together.",
  whoItsFor: [
  "New businesses that want to look established from the start",

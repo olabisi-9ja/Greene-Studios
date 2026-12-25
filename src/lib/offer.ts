@@ -56,7 +56,7 @@ export const PACKAGES: {
     name: "Brand Identity",
     pitch: "For new businesses, and ones that have outgrown the logo they started with.",
     outcome: "A distinctive logo and visual system, ready to use everywhere the business shows up.",
-    priceUsd: 480,
+    priceUsd: 200,
     timeline: "1 – 3 weeks",
     includes: [
       "Logo suite and marks",
@@ -125,7 +125,7 @@ export const PACKAGES: {
 ];
 
 export const ADD_ONS = [
-  { name: "Logo only", usd: 280 },
+  { name: "Logo only", usd: 80 },
   { name: "Landing page", usd: 350 },
   { name: "Pitch deck", usd: 220 },
   { name: "Social media kit", usd: 150 },
