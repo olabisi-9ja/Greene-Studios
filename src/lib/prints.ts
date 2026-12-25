@@ -6,6 +6,10 @@
  * stickers three.
  */
 export const PRINTS: { src: string; name: string; small?: "card" | "sticker" }[] = [
+  { src: "/images/real/print/invitation.webp", name: "Convocation invitation" },
+  { src: "/images/real/print/graduate.webp", name: "Graduation poster" },
+  { src: "/images/real/print/appreciation.webp", name: "Appreciation page" },
+  { src: "/images/real/print/jotter.webp", name: "Jotter page" },
   { src: "/images/real/print/card-front.webp", name: "Business card, front", small: "card" },
   { src: "/images/real/print/card-back.webp", name: "Business card, back", small: "card" },
   { src: "/images/real/print/sticker-blue.webp", name: "Sticker, blue", small: "sticker" },
