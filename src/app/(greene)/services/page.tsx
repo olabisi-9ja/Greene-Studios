@@ -9,11 +9,11 @@ import NextPage from "@/components/home/NextPage";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Brand identity, websites, web and mobile apps, and ongoing design and development, from Greene Studios.",
+  description: "Brand identity, flyers and print, websites, web and mobile apps, and ongoing design and development, from Greene Studios.",
   alternates: { canonical: "/services" },
 };
 
-/** Services: the four groups as sheets led by our work, then every service on its own line. */
+/** Services: the five groups as sheets led by our work, then every service on its own line. */
 export default function ServicesPage() {
   return (
     <>
@@ -21,7 +21,7 @@ export default function ServicesPage() {
         lottie="services-intro"
         label="Services"
         title="What we can do for you."
-        lead="Brands, websites and apps, designed and built by one team."
+        lead="Brands, print, websites and apps, designed and built by one team."
       />
 
       <Sheets />

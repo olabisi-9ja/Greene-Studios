@@ -2,21 +2,23 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import Prints from "@/components/scenes/Prints";
 import Cover from "@/components/work/Cover";
 import { SERVICE_GROUPS } from "@/lib/offer";
 import { PROJECTS_BY_SLUG } from "@/lib/work";
 import { clamp, useScene } from "@/lib/scene";
 
-/** Each service group: the sheet's colours, and the project that shows it. */
-const LOOK: Record<string, { work: string; bg: string; ink: string }> = {
+/** Each service group: the sheet's colours, and the project that shows it (print shows its own designs). */
+const LOOK: Record<string, { work?: string; bg: string; ink: string }> = {
   brand: { work: "asaph", bg: "#ffd23f", ink: "#0a0a0a" },
+  print: { bg: "#cfe3d4", ink: "#0b3324" },
   web: { work: "emilyville", bg: "#a8604d", ink: "#fafaf7" },
   product: { work: "comuta", bg: "#0a0a0a", ink: "#fafaf7" },
   ongoing: { work: "strike", bg: "#fafaf7", ink: "#141414" },
 };
 
 /**
- * What we do, as four full-screen sheets that slide over one another. Each
+ * What we do, as full-screen sheets that slide over one another. Each
  * one stays put while the next arrives, tipping back a little as it's covered.
  * A sheet taller than the screen sticks by its bottom edge, so all of it is read.
  */
@@ -44,7 +46,7 @@ export default function Sheets() {
     <section ref={root} className="g-sheets" aria-label="What we do">
       {SERVICE_GROUPS.map((g) => {
         const { work, bg, ink } = LOOK[g.id];
-        const p = PROJECTS_BY_SLUG[work]!;
+        const p = work ? PROJECTS_BY_SLUG[work] : undefined;
         return (
           <article key={g.id} data-sheet="" className="g-sheet" style={{ "--c": bg, "--k": ink } as React.CSSProperties}>
             <div className="g-sheet-text">
@@ -55,9 +57,13 @@ export default function Sheets() {
                 ))}
               </ul>
             </div>
-            <Link href={`/work/${p.slug}`} aria-label={`${p.name}, from our work`} className="g-pic block">
-              <Cover p={p} upto={900} sizes="55vw" alt="" />
-            </Link>
+            {p ? (
+              <Link href={`/work/${p.slug}`} aria-label={`${p.name}, from our work`} className="g-pic block">
+                <Cover p={p} upto={900} sizes="55vw" alt="" />
+              </Link>
+            ) : (
+              <Prints />
+            )}
           </article>
         );
       })}

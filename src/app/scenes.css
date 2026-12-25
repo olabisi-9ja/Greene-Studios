@@ -212,6 +212,28 @@ html.motion .g-sheet { position: sticky; top: var(--stick, 0); }
   .g-sheet-text { gap: 24px; }
 }
 
+/* ── print designs, inside the print sheet ── */
+.g-sheet:has(.g-prints) { align-items: stretch; }
+.g-prints { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 1.4vw, 24px); align-items: start; }
+.g-prints > div { grid-column: span 6; display: grid; grid-template-columns: repeat(6, 1fr); gap: inherit; }
+.g-print { display: block; grid-column: span 3; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; }
+.g-print[data-small="sticker"] { grid-column: span 2; }
+.g-print span { display: block; margin-top: 8px; font-size: 0.8125rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.g-print:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+@media (min-width: 901px) {
+  .g-sheet:has(.g-prints) { grid-template-columns: 1fr 1.9fr; }
+  .g-prints > .g-print { grid-column: span 2; }
+  .g-prints > div { grid-column: span 4; }
+}
+@media (hover: hover) {
+  html.motion .g-print img { transition: transform 0.6s var(--g-ease); }
+  html.motion .g-print:hover img { transform: translateY(-6px) rotate(-0.8deg); }
+}
+.g-print-box { margin: auto; padding: 0; border: 0; max-width: none; max-height: none; background: none; cursor: zoom-out; }
+.g-print-box::backdrop { background: rgb(10 10 10 / 0.88); }
+.g-print-box img { display: block; width: auto; height: auto; max-width: 92vw; max-height: calc(100svh - 104px); }
+.g-print-box button { display: block; min-height: 44px; margin: 12px auto 0; padding: 0 22px; border: 0; background: #ffd23f; color: #0a0a0a; font-weight: 600; cursor: pointer; }
+
 /* ── facts ── */
 .g-facts { margin: 0; }
 .g-facts > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; border-top: 1px solid var(--brand-border); padding: clamp(18px, 2vw, 32px) 0 clamp(10px, 1.2vw, 18px); }

@@ -9,7 +9,7 @@ export function Statement() {
     <section className="g-pad grid gap-10 py-28 sm:py-44 lg:grid-cols-2">
       <div className="lg:col-start-2">
         <p data-in="" className="max-w-[26ch] text-[clamp(1.5rem,2.9vw,2.75rem)] font-semibold leading-[1.22] tracking-[-0.035em]">
-          Greene Studios designs and builds brands, websites and apps. One team from the first sketch to launch day, so nothing gets lost between design and code.
+          Greene Studios designs and builds brands, print, websites and apps. One team from the first sketch to launch day, so nothing gets lost between design and code.
         </p>
         <div data-in="" className="mt-10">
           <PlateLink href="/studio">More about the studio</PlateLink>

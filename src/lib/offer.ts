@@ -8,7 +8,12 @@ export const SERVICE_GROUPS = [
   {
     id: "brand",
     title: "Brand",
-    items: ["Brand identity", "Logo design", "Naming and copywriting", "Brand guidelines", "Packaging and print", "Pitch decks", "Social media kits"],
+    items: ["Brand identity", "Logo design", "Naming and copywriting", "Brand guidelines", "Packaging", "Pitch decks", "Social media kits"],
+  },
+  {
+    id: "print",
+    title: "Print",
+    items: ["Flyers and invitations", "Posters", "Business cards", "Stickers and labels", "Jotters", "Signs and vehicles"],
   },
   {
     id: "web",
