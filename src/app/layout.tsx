@@ -95,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      // scroll scenes and reveals (scenes.css) only when motion is on
      var mo = localStorage.getItem("greene-motion");
      if (mo === "on" || (mo !== "off" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("motion");
+     if (mo === "off") d.classList.add("still");
      if (sessionStorage.getItem("greene:loaded") === "1") d.classList.add("loader-seen");
    } catch (e) {}
  })();`,

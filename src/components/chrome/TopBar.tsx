@@ -71,7 +71,7 @@ export default function TopBar() {
       <div className="g-top-bar">
         <Link href="/" aria-label="Greene Studios, home" className="g-disc" onClick={close}>
           <span data-slot="logo" className="block">
-            <Runner mode="scroll" className="h-[33px] w-auto" title="Greene Studios" />
+            <Runner className="h-[33px] w-auto" title="Greene Studios" />
           </span>
         </Link>
 

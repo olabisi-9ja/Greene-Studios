@@ -30,6 +30,14 @@ function read(): boolean {
  */
 function mark() {
   document.documentElement.classList.toggle("motion", !read());
+  let off = false;
+  try {
+    off = localStorage.getItem(KEY) === "off";
+  } catch {
+    /* storage blocked: nothing saved */
+  }
+  // switched off here, by hand: the logo's runner stops too
+  document.documentElement.classList.toggle("still", off);
 }
 
 export function setMotionOff(off: boolean) {

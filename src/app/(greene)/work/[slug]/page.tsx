@@ -126,7 +126,7 @@ export default async function ProjectPage({ params }: Props) {
       <section className="g-pad grid gap-[clamp(40px,6vw,120px)] py-24 sm:py-36 lg:grid-cols-[1.7fr_1fr]">
         <p data-in="" className="text-[clamp(1.5rem,2.9vw,2.75rem)] font-semibold leading-[1.22] tracking-[-0.035em]">
           {p.about}
-          {p.concept && " This is a concept, not a live client project."}
+          {p.concept && ` ${p.note ?? "This is a concept, not a live client project."}`}
         </p>
         <div data-in="">
           <h2 className="sr-only">What we made</h2>
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
           {p.url && (
             <a href={p.url} target="_blank" rel="noopener noreferrer" className="g-link mt-7">
-              Visit the site
+              {p.urlLabel ?? "Visit the site"}
             </a>
           )}
         </div>

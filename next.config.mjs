@@ -76,6 +76,7 @@ const nextConfig = {
       { source: '/demo/:path*', destination: '/work', permanent: true },
       { source: '/demo', destination: '/work', permanent: true },
       { source: '/work/archive', destination: '/work', permanent: true },
+      { source: '/work/mandura', destination: '/work', permanent: true },
       { source: '/journal/typography-that-converts', destination: '/journal', permanent: true },
       { source: '/journal/freelance-to-studio', destination: '/journal/building-greene-studios', permanent: true },
       { source: '/journal/the-\$0-seo-strategy', destination: '/journal', permanent: true },

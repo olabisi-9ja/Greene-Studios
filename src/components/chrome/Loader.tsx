@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Runner from "@/components/brand/Runner";
+import { STRIP_BODY, STRIP_FRAMES, STRIP_HELD, STRIP_VIEWBOX } from "@/components/brand/runnerStrip";
 import { preloadLottie } from "@/components/brand/BrandLottie";
 import { HERO_FIRST } from "@/lib/hero-words";
 
@@ -12,6 +12,11 @@ const SEEN = "greene:loaded";
 
 /**
  * Loading screen: the runner, running, and a counter. No wordmark.
+ * He's a strip of drawn frames stepped along by CSS, so he runs from the first
+ * paint, however long a slow phone takes to load and start the script. He
+ * also runs when the device asks for less motion (many phones do in battery
+ * saver): he's small and stays in one place. The site's own animations
+ * switch does stop him.
  * It waits for the type and, on the home page, the hero's first picture, so
  * the hero is complete the moment it shows (at least 1.2s, at most 3s).
  *
@@ -122,7 +127,12 @@ export default function Loader() {
       <div className="relative grid h-full place-items-center">
         <div className="flex flex-col items-center">
           <div ref={mark} className={`text-[var(--logo)] ${move}`}>
-            <Runner mode="loop" className="h-[clamp(5rem,14vw,8.5rem)] w-auto" title="" />
+            <div className="g-strip" style={{ "--n": STRIP_FRAMES } as React.CSSProperties} aria-hidden="true">
+              <svg viewBox={STRIP_VIEWBOX} fill="currentColor">
+                <path d={STRIP_BODY} />
+                <path d={STRIP_HELD} fillRule="evenodd" />
+              </svg>
+            </div>
           </div>
           <span
             className={`mt-6 font-mono text-sm tabular-nums text-[var(--brand-text-secondary)] transition-opacity duration-300 ${flying ? "opacity-0" : ""}`}
