@@ -228,8 +228,8 @@ const ENTRIES: Entry[] = [
     concept: true,
     line: "Big loads, light work.",
     about: "A website for a company that sells pallet trucks, stackers and forklifts. You start with the job, not the name of the machine, and it narrows things down to the right one.",
-    made: ["Logo and colours", "Website design", "Machine finder", "3D product pictures"],
-    note: "Haulta is a made-up company: this is a concept, not a client project.",
+    made: ["Logo and colours", "Website design", "Machine finder", "Picture style"],
+    note: "Haulta and the people in its pictures are made up: this is a concept, not a client project.",
   },
   {
     slug: "redwhale",
