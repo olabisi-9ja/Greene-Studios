@@ -284,12 +284,12 @@ export default function BlueprintPage() {
         <div className="columns-2 gap-4 sm:columns-3 [&>*]:mb-4">
           {[
             "/images/real/aipal/01.webp",
-            "/images/real/strike/041.webp",
+            "/images/real/strike-2/041.webp",
             "/images/real/payvault/01.webp",
             "/images/real/aipal/06.webp",
             "/images/real/safe/01.webp",
             "/images/real/crypto-with-shola/01.webp",
-            "/images/real/strike/03.webp",
+            "/images/real/strike-2/03.webp",
             "/images/real/aipal/09.webp",
             "/images/real/payvault/03.webp",
           ].map((src) => (
