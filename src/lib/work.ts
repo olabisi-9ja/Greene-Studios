@@ -98,6 +98,17 @@ const ENTRIES: Entry[] = [
     url: "https://strike.greenestudios.org/",
   },
   {
+    slug: "ta",
+    name: "TA",
+    kind: "E-commerce website",
+    bg: "#5D402C",
+    dark: true,
+    line: "Sweatpants and shorts, cut wide.",
+    about: "A store for wide-leg sweatpants and fleece shorts, delivered across Nigeria. Pick a colour and the whole screen changes with it. Buy from the cart, or order on WhatsApp.",
+    made: ["Website design and build", "Product pages", "WhatsApp ordering"],
+    url: "https://ta.greenestudios.org/",
+  },
+  {
     slug: "adetayo",
     name: "Adetayo Studios",
     kind: "Website",
@@ -305,7 +316,7 @@ export const inkOf = (p: Project) => (p.dark ? "#fafaf7" : "#141414");
 /** Another landscape cover for the home page strip, where the cards are smaller than a full-width cover. */
 const STRIP_COVER: Record<string, string> = { asaph: "/images/real/asaph/15.webp" };
 
-/** The ten in the home page marquee, in order. */
-export const FEATURED = ["aipal", "asaph", "comuta", "adetayo", "emilyville", "roar", "phay", "redwhale", "strike", "crypto-with-shola"].map(
+/** The projects in the home page marquee, in order. */
+export const FEATURED = ["aipal", "asaph", "comuta", "adetayo", "emilyville", "roar", "ta", "phay", "redwhale", "strike", "crypto-with-shola"].map(
   (s): Project => ({ ...PROJECTS_BY_SLUG[s]!, wide: STRIP_COVER[s] ?? PROJECTS_BY_SLUG[s]!.wide }),
 );

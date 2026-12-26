@@ -4,7 +4,7 @@
 
 ## Pages
 - [Home](https://greenestudios.org/): what the studio does, selected work, services, questions
-- [Work](https://greenestudios.org/work): 21 projects, each with its own page (AiPal, Asaph, Comuta, Emily Ville Estate, Strike, Adetayo Studios, Roar, Crypto with Shola, Phay Shot It, Couchlight, Tee-Dan, S.A.F.E., Sentry and more; self-initiated concepts are marked), and live sites
+- [Work](https://greenestudios.org/work): 22 projects, each with its own page (AiPal, Asaph, Comuta, Emily Ville Estate, Strike, TA, Adetayo Studios, Roar, Crypto with Shola, Phay Shot It, Couchlight, Tee-Dan, S.A.F.E., Sentry and more; self-initiated concepts are marked), and live sites
 - [Gallery](https://greenestudios.org/gallery): pictures from all the work on one wall
 - [Services](https://greenestudios.org/services): brand identity, web design, UI/UX, frontend development, motion, product design, web applications, AI integration, design systems, SEO
 - [Pricing](https://greenestudios.org/pricing): packages and smaller jobs
