@@ -18,8 +18,10 @@ type Entry = {
   bg: string;
   /** Whether that colour is dark enough to need light text. */
   dark: boolean;
-  /** Designed by us, for us: not a client project. Always labelled as such. */
+  /** Not a live client project: an idea of ours, or a proposal. Always labelled as such. */
   concept?: boolean;
+  /** What kind of concept, when the usual sentence on the project page isn't enough. */
+  note?: string;
   /** One line under the name. */
   line: string;
   /** A short paragraph for the project page. */
@@ -27,6 +29,8 @@ type Entry = {
   /** What we made. */
   made: string[];
   url?: string;
+  /** What the link says, when it isn't to our own work. */
+  urlLabel?: string;
 };
 
 export type Project = Entry & {
@@ -42,23 +46,23 @@ const ENTRIES: Entry[] = [
   {
     slug: "aipal",
     name: "AiPal",
-    kind: "Brand identity · Mobile app · Website",
+    kind: "Brand identity · App design · Website",
     bg: "#9DB094",
     dark: false,
-    line: "A voice-first personal assistant, from the mark to every screen.",
-    about: "AiPal helps people stay organised and supported by talking to it. We made the brand, the app and the site that sells it, in one calm green system.",
-    made: ["Logo and app icon", "Mobile app design", "Website", "Brand system"],
+    line: "A voice-first personal assistant, from the mark to the app's design.",
+    about: "AiPal helps people stay organised and supported by talking to it. We made the brand and the site that sells it, and designed the app's screens, in one calm green system. We didn't build the app itself.",
+    made: ["Logo and app icon", "App design", "Website", "Brand system"],
     url: "https://www.aipalassist.com/",
   },
   {
     slug: "asaph",
     name: "Asaph",
-    kind: "Brand identity · Signage · Website",
+    kind: "Brand identity · Signage",
     bg: "#1546B8",
     dark: true,
     line: "A solar brand that stays on when the grid goes.",
-    about: "Asaph installs solar. We made the mark, the colours and everything that carries them: the van, the helmets, the stickers on the inverters, the paperwork and the website.",
-    made: ["Logo and colours", "Van, helmets and uniforms", "Signs and stickers", "Stationery", "Website design"],
+    about: "Asaph installs solar. We made the mark, the colours and everything that carries them: the van, the helmets, the stickers on the inverters and the paperwork.",
+    made: ["Logo and colours", "Van, helmets and uniforms", "Signs and stickers", "Stationery"],
   },
   {
     slug: "comuta",
@@ -107,11 +111,13 @@ const ENTRIES: Entry[] = [
   {
     slug: "roar",
     name: "Roar",
-    kind: "Product design · Mobile app",
+    kind: "App design",
     bg: "#43105A",
     dark: true,
+    concept: true,
+    note: "This is a concept for the hackathon, not an app you can download.",
     line: "Every fan is another angle.",
-    about: "Fans film the match from their seats. Roar sorts those clips into moments, adds games to play while you watch, and lets you call for help from your section. Made for a football hackathon.",
+    about: "An idea for a hackathon by the Premier League in partnership with Microsoft. Fans film the match from their seats; Roar would sort those clips into moments, add games to play while you watch, and let you call for help from your section.",
     made: ["App design", "Brand", "Games and leaderboards"],
   },
   {
@@ -214,26 +220,30 @@ const ENTRIES: Entry[] = [
     made: ["Logo and runner", "Social posts", "Brand guide"],
   },
   {
-    slug: "mandura",
-    name: "Mandura",
+    slug: "haulta",
+    name: "Haulta",
     kind: "Website",
     bg: "#F2B21B",
     dark: false,
     concept: true,
-    line: "Make hard work easier.",
-    about: "A website for a supplier of pallet jacks, forklifts and hoists. Find equipment by the job you need done, compare it, and ask for a quote.",
-    made: ["Website design", "Equipment finder", "Quote request"],
+    line: "Big loads, light work.",
+    about: "A website for a company that sells pallet trucks, stackers and forklifts. You start with the job, not the name of the machine, and it narrows things down to the right one.",
+    made: ["Logo and colours", "Website design", "Machine finder", "Picture style"],
+    note: "Haulta and the people in its pictures are made up: this is a concept, not a client project.",
   },
   {
     slug: "redwhale",
     name: "Red Whale",
-    kind: "Website",
+    kind: "Hero section redesign",
     bg: "#17573C",
     dark: true,
     concept: true,
     line: "Gifts worth unwrapping.",
-    about: "A festive home page for a gadget store. Pick who you're shopping for and the wrapping paper opens on the right gift.",
-    made: ["Home page design", "Gift finder"],
+    note: "Red Whale is a real store with its own site. We redesigned only the first section of its home page, as a concept; the live site isn't our work.",
+    about: "A festive opening for a gadget store's home page. Pick who you're shopping for and the wrapping paper opens on the right gift.",
+    made: ["Hero section", "Gift finder"],
+    url: "https://www.redwhale.ng/",
+    urlLabel: "See the store's live site",
   },
   {
     slug: "bloom",
@@ -272,7 +282,7 @@ const ENTRIES: Entry[] = [
 
 const files = Object.keys(IMAGE_DIMS);
 // pictures are cached for a week by name, so redone ones move to a new folder
-const FOLDER: Record<string, string> = { greene: "greene-org", sentry: "sentry-2", adetayo: "adetayo-3" };
+const FOLDER: Record<string, string> = { greene: "greene-org", sentry: "sentry-2", adetayo: "adetayo-3", haulta: "haulta-2" };
 const folder = (slug: string) => FOLDER[slug] ?? slug;
 const found = (slug: string, name: RegExp) => files.filter((f) => f.startsWith(`/images/real/${folder(slug)}/`) && name.test(f)).sort();
 

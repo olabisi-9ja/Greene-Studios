@@ -10,7 +10,8 @@
     "images": "node scripts/optimise-images.mjs",
     "covers": "node scripts/render-covers.mjs",
     "shoot:live": "node scripts/shoot-live.mjs",
-    "images:dims": "node scripts/image-dims.mjs"
+    "images:dims": "node scripts/image-dims.mjs",
+    "runner:strip": "node scripts/runner-strip.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",

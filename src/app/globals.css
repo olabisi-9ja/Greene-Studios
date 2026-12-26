@@ -821,6 +821,32 @@
 html.is-loading {
   overflow: hidden;
 }
+/* The loader's runner: one frame of a wide strip shows at a time. Only a
+   transform moves, so it keeps going while the page's script is busy. The
+   strip's frames are 900 by 800, with the logo's 693 by 715 box at 100, 60. */
+.g-strip {
+  position: relative;
+  height: clamp(5rem, 14vw, 8.5rem);
+  aspect-ratio: 693 / 715;
+  clip-path: inset(-8.39% -15.44% -3.5% -14.43%);
+}
+.g-strip svg {
+  position: absolute;
+  top: -8.39%;
+  left: -14.43%;
+  width: calc(129.87% * var(--n));
+  max-width: none;
+  height: 111.89%;
+  /* !important: he keeps running when the device asks for less motion (see Loader.tsx) */
+  animation: g-strip 0.77s steps(var(--n)) infinite !important;
+  will-change: transform;
+}
+@keyframes g-strip {
+  to { transform: translateX(-100%); }
+}
+html.still .g-strip svg {
+  animation: none !important;
+}
 /* The loader's wordmark and runner fly into these slots; keep the real ones
    hidden until they land so there is only ever one of each. Before the
    loader script runs (first paint) the same applies unless it was seen. */

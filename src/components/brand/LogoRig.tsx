@@ -283,6 +283,40 @@ const pocket = (deg: number) => {
   return r ? `M${320 - r} 342a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z` : "";
 };
 
+/** The four outlines for a body state, before the lean and bob move them. */
+function outline(r: Rig) {
+  // turns are clockwise; a forward swing is counter-clockwise when facing right
+  return {
+    backLeg: bend(
+      "backLeg",
+      [
+        { at: JOINT.backAnkle, deg: -r.bf },
+        { at: JOINT.backKnee, deg: r.bk },
+      ],
+      { at: JOINT.backHip, deg: -r.bt },
+    ),
+    frontLeg: bend(
+      "frontLeg",
+      [
+        { at: JOINT.frontAnkle, deg: -r.ff },
+        { at: JOINT.frontKnee, deg: r.fk },
+      ],
+      { at: JOINT.frontHip, deg: -r.ft },
+    ),
+    torso: bend("torso", [
+      { at: JOINT.shoulderFront, deg: r.frontArm },
+      { at: JOINT.frontHip, deg: -r.ft },
+      { at: JOINT.backHip, deg: -r.bt },
+      { at: PELVIS, deg: r.lean },
+    ]),
+    head:
+      bend("head", [
+        { at: JOINT.neck, deg: r.head },
+        { at: JOINT.shoulderBack, deg: r.backArm },
+      ]) + pocket(r.backArm),
+  };
+}
+
 const rot = (deg: number, [x, y]: readonly number[]) => `rotate(${deg.toFixed(2)} ${x} ${y})`;
 
 const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string }>(function LogoRig(
@@ -319,45 +353,11 @@ const LogoRig = forwardRef<LogoRigHandle, { className?: string; title?: string }
         draw(d.frontLeg, "");
         return;
       }
-      // turns are clockwise; a forward swing is counter-clockwise when facing right
-      draw(
-        d.backLeg,
-        bend(
-          "backLeg",
-          [
-            { at: JOINT.backAnkle, deg: -r.bf },
-            { at: JOINT.backKnee, deg: r.bk },
-          ],
-          { at: JOINT.backHip, deg: -r.bt },
-        ),
-      );
-      draw(
-        d.frontLeg,
-        bend(
-          "frontLeg",
-          [
-            { at: JOINT.frontAnkle, deg: -r.ff },
-            { at: JOINT.frontKnee, deg: r.fk },
-          ],
-          { at: JOINT.frontHip, deg: -r.ft },
-        ),
-      );
-      draw(
-        d.torso,
-        bend("torso", [
-          { at: JOINT.shoulderFront, deg: r.frontArm },
-          { at: JOINT.frontHip, deg: -r.ft },
-          { at: JOINT.backHip, deg: -r.bt },
-          { at: PELVIS, deg: r.lean },
-        ]),
-      );
-      draw(
-        d.head,
-        bend("head", [
-          { at: JOINT.neck, deg: r.head },
-          { at: JOINT.shoulderBack, deg: r.backArm },
-        ]) + pocket(r.backArm),
-      );
+      const o = outline(r);
+      draw(d.backLeg, o.backLeg);
+      draw(d.frontLeg, o.frontLeg);
+      draw(d.torso, o.torso);
+      draw(d.head, o.head);
     };
     const hold = (p: Prop) =>
       g.hand.current?.querySelectorAll<SVGGElement>("[data-prop]").forEach((el) => {

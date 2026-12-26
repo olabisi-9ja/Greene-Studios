@@ -24,7 +24,7 @@ export default function WorkPage() {
         shape="aspect-[2/3] !w-[min(230px,50vw)]"
         label={`${PROJECTS.length} projects`}
         title="Work"
-        lead="Brands, websites and apps. The ones marked concept were designed by us, for us."
+        lead="Brands, websites and apps. The ones marked concept are ideas and proposals, not live client projects."
       />
 
       <WorkBrowser />

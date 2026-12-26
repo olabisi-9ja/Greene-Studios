@@ -8,20 +8,19 @@ import LogoRig, { type LogoRigHandle, REST } from "./LogoRig";
  * off, knees fold in the swing, hips dip on landing and lift in flight,
  * the free arm pumps against the legs, the clover hand rides the motion.
  *
- * mode="scroll": runs while the page scrolls, faster when the scroll is
- * faster, and when scrolling stops it decelerates and settles on the
- * logo's own stride (back leg pushing off, front knee driven up).
- * mode="loop": runs continuously (the loader).
- * Reduced motion: holds the logo stride.
+ * He runs while the page scrolls, faster when the scroll is faster, and when
+ * scrolling stops he slows down and settles on the logo's own stride (back leg
+ * pushing off, front knee driven up). He's small and stays in his place, so he
+ * runs even when the device asks for less motion (many phones do in battery
+ * saver); the site's own animations switch (html.still) holds him.
+ * The loading screen has its own: see runnerStrip.ts.
  */
 const BASE_RATE = 1.3; // strides per second at an easy scroll
 
 export default function Runner({
-  mode = "scroll",
   className = "",
   title = "Greene Studios",
 }: {
-  mode?: "scroll" | "loop";
   className?: string;
   title?: string;
 }) {
@@ -31,11 +30,10 @@ export default function Runner({
     let phase = REST;
     const draw = () => fig.current?.pose(phase);
     draw();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let raf = 0;
     let last = performance.now();
-    let vel = mode === "loop" ? BASE_RATE : 0; // strides per second
+    let vel = 0; // strides per second
     let lastScrollAt = -1e9;
     let lastY = window.scrollY;
     let push = 0; // scroll speed, px per frame, smoothed
@@ -44,11 +42,11 @@ export default function Runner({
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      const running = mode === "loop" || now - lastScrollAt < 140;
+      const running = now - lastScrollAt < 140;
 
       if (running) {
         goal = null;
-        const target = mode === "loop" ? BASE_RATE : BASE_RATE + Math.min(push, 60) * 0.035;
+        const target = BASE_RATE + Math.min(push, 60) * 0.035;
         vel += (target - vel) * Math.min(1, dt * 6);
         phase += vel * dt;
       } else {
@@ -73,6 +71,7 @@ export default function Runner({
     };
 
     const onScroll = () => {
+      if (document.documentElement.classList.contains("still")) return;
       const y = window.scrollY;
       push = Math.max(push, Math.abs(y - lastY));
       lastY = y;
@@ -83,14 +82,13 @@ export default function Runner({
       }
     };
 
-    if (mode === "loop") raf = requestAnimationFrame(tick);
-    else window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [mode]);
+  }, []);
 
   return <LogoRig ref={fig} className={className} title={title} />;
 }
