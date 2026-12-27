@@ -68,7 +68,9 @@ const nextConfig = {
       { source: '/process', destination: '/studio', permanent: true },
       { source: '/industries/:path*', destination: '/services', permanent: true },
       { source: '/industries', destination: '/services', permanent: true },
-      { source: '/careers', destination: '/team', permanent: true },
+      { source: '/careers', destination: '/studio', permanent: true },
+      // the team is on the studio page
+      { source: '/team', destination: '/studio', permanent: true },
       { source: '/lab', destination: '/work', permanent: true },
       { source: '/experiments', destination: '/work', permanent: true },
       { source: '/creator', destination: '/', permanent: true },

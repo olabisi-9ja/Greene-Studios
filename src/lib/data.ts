@@ -11,7 +11,6 @@ export const BRAND = {
  twitter: "https://x.com/_greenestudios",
  linkedin: "https://www.linkedin.com/in/abel-adigun-ab1bb4255",
  github: "https://github.com/greenestudios",
- founded: "2022",
 };
 
 
@@ -297,7 +296,7 @@ export const JOURNAL_ARTICLES = [
  {
  id: "building-greene-studios",
  title: "Building Greene Studios",
- excerpt: "I started a design studio with no clients, no capital, and a name I picked because I liked the colour green. A year later, I understand what I was actually trying to build, and it's not what I thought.",
+ excerpt: "I started a design studio with no clients, no capital, and a name I picked because I liked the colour green. It took a while to understand what I was actually trying to build, and it's not what I thought.",
  category: "Business",
  date: "June 12, 2026",
  readTime: "3 min read",
@@ -306,12 +305,12 @@ export const JOURNAL_ARTICLES = [
  image: "/images/covers/building-greene-studios.webp",
  original: "https://olabisiadigun.xyz/blog/building-greene-studios/",
  content: [
- { type: "p", text: "Greene Studios started as a lie I told myself to feel more legitimate." },
- { type: "p", text: "I was freelancing, taking whatever Figma gig I could find on Twitter, designing logos for ₦15,000, doing landing page redesigns for clients who would spend three weeks in feedback loops and then disappear without paying. It worked. Kind of. But it felt shapeless. I had skills, I had clients, but I didn't have anything I could point to and say: this is what I do." },
- { type: "p", text: "So I created a brand. I named it Greene Studios, registered an email address, built a one-page website, and started telling clients they were working with a studio rather than a freelancer. The work was identical. But something shifted in how clients treated me, in what they were willing to pay, and in how I thought about what I was doing." },
+ { type: "p", text: "Greene Studios started because freelancing felt shapeless." },
+ { type: "p", text: "I was freelancing, taking whatever Figma gig I could find on Twitter, designing logos for ₦15,000, doing landing page redesigns for clients who would spend three weeks in feedback loops and then disappear without paying. It worked. Kind of. I had skills, I had clients, but I didn't have anything I could point to and say: this is what I do." },
+ { type: "p", text: "So I created a brand. I named it Greene Studios, registered an email address, built a one-page website, and started working as a studio rather than a freelancer. Something shifted, in how clients treated me and in how I thought about what I was doing." },
  { type: "h2", text: "The name" },
  { type: "p", text: "I get asked about the name often. The honest answer: I like the colour green. It feels calm, ambitious, and alive at the same time. I wanted a name that felt like a place where interesting work happened. A studio, not a service." },
- { type: "p", text: "The \"e\" at the end is deliberate. It makes it look older, more established. Like something that's been around long enough to have developed a house style." },
+ { type: "p", text: "The \"e\" at the end is deliberate. I wanted it to read as a place with a house style of its own, not just a colour." },
  { type: "h2", text: "What I got wrong about running a creative business" },
  { type: "p", text: "Almost everything, in sequence." },
  { type: "p", text: "I priced by the hour. Hourly pricing is a trap for creative work. It punishes speed and rewards inefficiency. A designer who delivers a polished identity in 8 hours is worth more than one who takes 40 hours to reach the same result, but hourly billing has that exactly backwards. I switched to project-based pricing after three months and immediately started making more money with fewer clients." },
@@ -319,7 +318,7 @@ export const JOURNAL_ARTICLES = [
  { type: "p", text: "I confused being busy with making progress. There was a period where I had more clients than I could handle, was constantly exhausted, and was producing work I wasn't proud of. That's not running a studio. That's running a sweatshop with one employee." },
  { type: "quote", text: "A studio has a point of view. A service provider delivers outputs. I had to decide which one I wanted to be." },
  { type: "h2", text: "What Greene Studios is actually about" },
- { type: "p", text: "After a year of making mistakes and correcting them, I've arrived at a clearer sense of what the studio is for." },
+ { type: "p", text: "After plenty of mistakes, and correcting them, I've arrived at a clearer sense of what the studio is for." },
  { type: "p", text: "Greene Studios exists to help ambitious internet products look and feel as good as they actually are. Most founders build something genuinely interesting and then present it to the world in a way that undersells it completely. Bad typography. Generic colour palettes. Visual hierarchy that communicates nothing. I fix that." },
  { type: "p", text: "Specifically, I work with startups and founders in their first 18 months, when the product is still being defined, when the brand is still malleable, and when the visual decisions being made will compound for years. That's the moment where design has the most leverage, and it's where I do my best work." },
  { type: "h2", text: "The technical turn" },
@@ -419,7 +418,7 @@ export const JOURNAL_ARTICLES = [
  { type: "p", text: "The central tension in any design system is balancing strict consistency with the flexibility required to build innovative features. If a system is too strict, designers will rebel, detach instances, and create 'rogue' components. If it's too loose, you lose the benefits of having a system in the first place." },
  { type: "p", text: "We've found success in adopting the 'Slot' or 'Composition' pattern. Instead of building a Card component with 25 different boolean props (hasImage, hasFooter, isDestructive), build a base Card container that accepts children. Let the feature teams compose the layout they need using foundational primitives." },
  { type: "h2", text: "The Future is Tokenized" },
- { type: "p", text: "The industry is rapidly moving toward Design Tokens as the definitive source of truth. By abstracting values into semantic tokens (e.g., color-background-danger instead of red-500), we bridge the gap between Figma and code. In our most successful implementations, a designer updating a token in Figma automatically triggers a PR in GitHub that updates the CSS variables across the entire application suite." }
+ { type: "p", text: "The industry is rapidly moving toward Design Tokens as the definitive source of truth. By abstracting values into semantic tokens (e.g., color-background-danger instead of red-500), we bridge the gap between Figma and code. In a well-connected setup, a designer updating a token in Figma automatically triggers a PR in GitHub that updates the CSS variables across the entire application suite." }
  ]
  },
  {
@@ -441,7 +440,7 @@ export const JOURNAL_ARTICLES = [
  { type: "h2", text: "Where We Find Actual Value" },
  { type: "p", text: "While full UI generation isn't quite there, AI has completely revolutionized our 'messy middle' processes:" },
  { type: "p", text: "1. Rapid Copywriting: We no longer use Lorem Ipsum. We use LLMs to generate highly contextual, realistic copy for our prototypes, which drastically improves user testing accuracy." },
- { type: "p", text: "2. Synthesizing User Research: Feeding transcripts of user interviews into an LLM to extract themes and sentiment analysis saves our UX researchers hours of manual tagging." },
+ { type: "p", text: "2. Synthesizing User Research: Feeding transcripts of user interviews into an LLM to extract themes and sentiment analysis saves hours of manual tagging." },
  { type: "p", text: "3. Edge Case Generation: We ask AI to act as an adversarial user and identify edge cases or error states we might have missed in our happy-path designs." },
  { type: "h2", text: "The Human Premium" },
  { type: "p", text: "As digital experiences become easier and cheaper to generate, the market will flood with competent, homogeneous interfaces. In this environment, human idiosyncrasy, emotional resonance, and brand point-of-view will command a massive premium. The future of design isn't pushing pixels; it's editorial taste and strategic curation." }

@@ -50,9 +50,8 @@ const RECOGNITION = [
 /** Three projects to look at next. */
 const PEEK = ["asaph", "comuta", "strike"].map((x) => PROJECTS_BY_SLUG[x]!);
 
-/** Studio: who we are, the founder, how we work, a look at the work. */
+/** Studio: who we are, the people, how we work, a look at the work. */
 export default function StudioPage() {
-  const founder = TEAM[0];
   return (
     <>
       <PageIntro
@@ -64,17 +63,17 @@ export default function StudioPage() {
 
       <Split />
 
-      <section className="mx-auto grid max-w-[1680px] items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[5fr_6fr] md:gap-20">
-        <div>{founder.image && <Pic src={founder.image} alt={founder.name} sizes="(min-width: 768px) 45vw, 100vw" className="block h-auto w-full rounded-[8px] bg-[var(--brand-surface-secondary)]" />}</div>
-        <div>
-          <p className="font-mono text-sm text-[var(--brand-text-secondary)]">{founder.role}</p>
-          <h2 className="mt-3 text-display font-semibold leading-[0.98] tracking-[-0.045em]">{founder.name}</h2>
-          <p className="mt-6 max-w-[46ch] text-base leading-relaxed">{founder.bio}</p>
-          <Link href="/team" className="mt-8 inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline">
-            Meet the team <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+      {TEAM.map((person) => (
+        <section key={person.name} className="mx-auto grid max-w-[1680px] items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[5fr_6fr] md:gap-20">
+          <div>{person.image && <Pic src={person.image} alt={person.name} sizes="(min-width: 768px) 45vw, 100vw" className="block h-auto w-full rounded-[8px] bg-[var(--brand-surface-secondary)]" />}</div>
+          <div>
+            <p className="font-mono text-sm text-[var(--brand-text-secondary)]">{person.role}</p>
+            <h2 className="mt-3 text-display font-semibold leading-[0.98] tracking-[-0.045em]">{person.name}</h2>
+            <p className="mt-6 max-w-[46ch] text-base leading-relaxed">{person.bio}</p>
+            <p className="mt-8 max-w-[46ch] font-semibold leading-relaxed">No layers. The people who design and build your project are the ones you talk to.</p>
+          </div>
+        </section>
+      ))}
 
       <section className="mx-auto max-w-[1680px] px-5 py-24 sm:px-8">
         <p className="font-mono text-sm text-[var(--brand-text-secondary)]">Why Greene exists</p>

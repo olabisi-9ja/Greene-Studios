@@ -1,6 +1,6 @@
 /**
  * The people at Greene. Real people only: add someone here (with a
- * picture in /public/images/team/) and they appear on /team and /studio.
+ * picture in /public/images/team/) and they appear on /studio.
  */
 export type Person = {
   name: string;

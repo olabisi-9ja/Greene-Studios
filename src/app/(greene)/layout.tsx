@@ -32,7 +32,6 @@ export default function GreeneLayout({ children }: { children: React.ReactNode }
             email: EMAIL,
             description:
               "Greene Studios is a digital design studio. We design and build brands, websites and apps, one team from the first sketch to launch day.",
-            foundingDate: "2022",
             knowsAbout: ["Web Design", "UI/UX Design", "Branding", "Frontend Development", "Motion Design"],
           }),
         }}

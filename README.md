@@ -26,7 +26,7 @@ src/
     ├── shipped.ts       live sites
     ├── offer.ts         packages, smaller jobs and service groups (prices in USD)
     ├── data.ts          services, journal articles, FAQs, contact details
-    ├── team.ts          real people only; add someone here to show them on /team and /studio
+    ├── team.ts          real people only; add someone here to show them on /studio
     ├── currency.ts      prices in the visitor's currency
     ├── brand-lottie.ts  recolours Lottie files into the theme
     └── theme-peel.ts    the page-peel theme switch
@@ -52,5 +52,7 @@ npm run shoot:live   # screenshot the live sites in src/lib/shipped.ts
 Security headers (CSP, HSTS, frame and content-type protection) are set in `next.config.mjs`. The CSP allows scripts and assets from this site only, plus `open.er-api.com` for exchange rates. If you add a third-party service (analytics, embeds), add its origin there too.
 
 ## Deploy
+
+The contact form emails briefs through [Resend](https://resend.com). Set `RESEND_API_KEY` in Vercel (see `.env.example`). Without it, or if sending fails, the form offers the visitor's own email app instead.
 
 Vercel. Set `NEXT_PUBLIC_SITE_URL` to the live domain so canonical links, the sitemap and share images use it.

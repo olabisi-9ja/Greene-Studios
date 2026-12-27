@@ -24,7 +24,6 @@ const GROUPS: Group[] = [
       { label: "Services", href: "/services" },
       { label: "Pricing", href: "/pricing" },
       { label: "Studio", href: "/studio" },
-      { label: "Team", href: "/team" },
       { label: "Journal", href: "/journal" },
       { label: "Start here", href: "/start" },
       { label: "Contact", href: "/contact" },
