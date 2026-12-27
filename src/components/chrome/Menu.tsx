@@ -20,10 +20,7 @@ const MAIN: { label: string; href: string; pose: Pose }[] = [
 const ALSO = [
   { label: "Home", href: "/" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Team", href: "/team" },
   { label: "Start here", href: "/start" },
-  { label: "Blueprint", href: "/blueprint" },
-  { label: "Map", href: "/map" },
 ];
 
 const poseAt = (pose: Pose, t: number): Rig => (pose === "carry" ? POSTURE.carry(REST + t * 0.9) : POSTURE[pose](t));

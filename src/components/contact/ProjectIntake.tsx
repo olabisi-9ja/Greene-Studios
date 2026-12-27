@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { briefSubject, briefText, hasDetails, LIMITS, sendBrief, type Brief } from "@/lib/brief";
 import { BRAND } from "@/lib/data";
 import { PACKAGES, type PackageId } from "@/lib/offer";
 import { useCurrency } from "@/lib/context/CurrencyContext";
@@ -9,8 +10,8 @@ import { useCurrency } from "@/lib/context/CurrencyContext";
 /**
  * Project brief, one question at a time: what, budget, timeline, details. Arriving from
  * /pricing or the /start quiz with ?package= preselects the first answer and
- * skips ahead to budget. Sending composes the brief in the visitor's email
- * client (no backend), with a copy fallback.
+ * skips ahead to budget. Sending emails it to us through Web3Forms (lib/brief);
+ * if that fails, the visitor can send it from their own email app or copy it.
  */
 type TypeId = PackageId | "other";
 
@@ -39,8 +40,6 @@ const STEPS = ["What", "Budget", "Timeline", "Details"];
 
 const field =
   "w-full border-0 border-b-2 border-white/30 bg-transparent px-0 py-3 text-title text-white placeholder:text-white/40 focus:border-[var(--logo)] focus:outline-none";
-
-const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
 function readPackage(raw: string | null): TypeId | "" {
   return PACKAGES.some((p) => p.id === raw) ? (raw as PackageId) : "";
@@ -88,16 +87,19 @@ export default function ProjectIntake() {
   const [step, setStep] = useState(preset ? 1 : 0);
   const { money } = useCurrency();
   const priced = (label: string) => label.replace(/\{(\d+)\}/g, (_, usd: string) => money(Number(usd)));
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"open" | "sending" | "sent" | "failed">("open");
+  const done = status === "sent" || status === "failed";
+  // people never see this field, so anything in it came from a bot
+  const trap = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
 
   // Each answer swaps in a block of another height. On a phone that can leave its
-  // start (the question, or "Hit send there") off the screen: bring it back.
+  // start (the question, or "Got it") off the screen: bring it back.
   const top = useRef<HTMLElement | null>(null);
-  const shown = useRef(`${step}${sent}`);
+  const shown = useRef(`${step}${done}`);
   useEffect(() => {
-    if (shown.current === `${step}${sent}`) return;
-    shown.current = `${step}${sent}`;
+    if (shown.current === `${step}${done}`) return;
+    shown.current = `${step}${done}`;
     const el = top.current;
     if (!el) return;
     const y = el.getBoundingClientRect().top;
@@ -107,7 +109,7 @@ export default function ProjectIntake() {
     // jump: on touch screens the smooth scroller doesn't know where the finger left the page
     if (window.__lenis) window.__lenis.scrollTo(to, { immediate: true, force: true });
     else window.scrollTo(0, to);
-  }, [step, sent]);
+  }, [step, done]);
 
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => setAnswers((a) => ({ ...a, [key]: value }));
 
@@ -115,34 +117,24 @@ export default function ProjectIntake() {
     answers.type !== "",
     answers.budget !== "",
     answers.timeline !== "",
-    answers.name.trim() !== "" && isEmail(answers.email) && answers.message.trim().length >= 10,
+    hasDetails(answers),
   ];
 
   const typeLabel = TYPES.find((t) => t.id === answers.type)?.label ?? "";
 
-  const brief = useMemo(
-    () =>
-      [
-        `Brief from ${answers.name}${answers.company ? `, ${answers.company}` : ""}`,
-        "",
-        `Looking for: ${typeLabel}`,
-        `Budget: ${answers.budget}`,
-        `Timeline: ${answers.timeline}`,
-        "",
-        answers.message,
-        "",
-        `Reply to: ${answers.name} <${answers.email}>`,
-      ].join("\n"),
-    [answers, typeLabel]
-  );
+  const brief = useMemo<Brief>(() => ({ ...answers, type: typeLabel }), [answers, typeLabel]);
+  const text = briefText(brief);
+  const mailto = `mailto:${BRAND.email}?subject=${encodeURIComponent(briefSubject(brief))}&body=${encodeURIComponent(text)}`;
 
-  const mailto = `mailto:${BRAND.email}?subject=${encodeURIComponent(
-    `Brief: ${typeLabel} for ${answers.company || answers.name}`
-  )}&body=${encodeURIComponent(brief)}`;
+  const send = async () => {
+    setStatus("sending");
+    // a bot is told it worked, and nothing is sent
+    setStatus(trap.current?.value || (await sendBrief(brief)) ? "sent" : "failed");
+  };
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(brief);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -150,49 +142,60 @@ export default function ProjectIntake() {
     }
   };
 
-  if (sent) {
+  if (done) {
+    const ok = status === "sent";
+    const primary = "inline-flex h-12 items-center rounded-[4px] bg-[var(--logo)] px-6 font-semibold text-[#141414]";
+    const outline = "inline-flex h-12 items-center rounded-[4px] border border-white px-6 font-semibold";
     return (
       <div aria-live="polite" ref={(el) => void (top.current = el)}>
-        <p className="font-mono text-sm text-white/70">Almost there</p>
+        <p className="font-mono text-sm text-white/70">{ok ? "Brief sent" : "Not sent yet"}</p>
         <h2 className="mt-3 text-display font-semibold leading-[1.02] tracking-[-0.04em] text-white">
-          Your email app should be open.
+          {ok ? "Got it. We'll be in touch." : "That didn't go through."}
         </h2>
         <p className="mt-4 max-w-[52ch] text-base text-white/70">
-          Hit send there and we&apos;ll reply within hours, always within one working day. Nothing opened? Copy the brief and email it to{" "}
-          <a href={`mailto:${BRAND.email}`} className="text-white underline underline-offset-4">
-            {BRAND.email}
-          </a>
-          .
+          {ok ? (
+            <>We&apos;ll reply to {answers.email.trim()} within hours, always within one working day. Here&apos;s what you sent.</>
+          ) : (
+            <>
+              Your brief is safe below. Send it from your own email app, or copy it and email it to{" "}
+              <a href={`mailto:${BRAND.email}`} className="text-white underline underline-offset-4">
+                {BRAND.email}
+              </a>
+              .
+            </>
+          )}
         </p>
         <pre className="mt-8 max-h-72 overflow-auto whitespace-pre-wrap rounded-[4px] border border-white/20 p-5 font-mono text-sm leading-relaxed text-white/70">
-          {brief}
+          {text}
         </pre>
         <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={copy}
-            className="inline-flex h-12 items-center rounded-[4px] bg-[var(--logo)] px-6 font-semibold text-[#141414]"
-          >
+          {!ok && (
+            <a href={mailto} className={primary}>
+              Open in email
+            </a>
+          )}
+          <button type="button" onClick={copy} className={outline}>
             {copied ? "Copied" : "Copy brief"}
           </button>
-          <a href={mailto} className="inline-flex h-12 items-center rounded-[4px] border border-white px-6 font-semibold">
-            Open email again
-          </a>
           <button
             type="button"
             onClick={() => {
-              setAnswers(EMPTY);
-              setStep(0);
-              setSent(false);
+              if (ok) {
+                setAnswers(EMPTY);
+                setStep(0);
+              }
+              setStatus("open");
             }}
             className="inline-flex h-12 items-center px-2 font-semibold text-white/70 underline-offset-4 hover:underline"
           >
-            Start over
+            {ok ? "Send another" : "Back to the form"}
           </button>
         </div>
-        <a href="/gallery" className="mt-12 inline-flex items-center gap-2 text-base font-semibold text-white underline-offset-4 hover:underline">
-          While you wait, see all our work <span aria-hidden="true">→</span>
-        </a>
+        {ok && (
+          <a href="/gallery" className="mt-12 inline-flex items-center gap-2 text-base font-semibold text-white underline-offset-4 hover:underline">
+            While you wait, see all our work <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
     );
   }
@@ -204,9 +207,9 @@ export default function ProjectIntake() {
       ref={(el) => void (top.current = el)}
       onSubmit={(e) => {
         e.preventDefault();
+        if (status === "sending") return;
         if (step === last) {
-          window.location.href = mailto;
-          setSent(true);
+          if (valid[step]) void send();
         } else if (valid[step]) {
           setStep((s) => s + 1);
         }
@@ -282,12 +285,13 @@ export default function ProjectIntake() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             <label className="block">
               <span className="block text-sm text-white/60">Name</span>
-              <input className={field} value={answers.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" required />
+              <input className={field} value={answers.name} onChange={(e) => set("name", e.target.value)} maxLength={LIMITS.name} autoComplete="name" required />
             </label>
             <label className="block">
               <span className="block text-sm text-white/60">Email</span>
               <input
                 type="email"
+                maxLength={LIMITS.email}
                 className={field}
                 value={answers.email}
                 onChange={(e) => set("email", e.target.value)}
@@ -297,12 +301,13 @@ export default function ProjectIntake() {
             </label>
             <label className="block sm:col-span-2">
               <span className="block text-sm text-white/60">Company (optional)</span>
-              <input className={field} value={answers.company} onChange={(e) => set("company", e.target.value)} autoComplete="organization" />
+              <input className={field} value={answers.company} onChange={(e) => set("company", e.target.value)} maxLength={LIMITS.company} autoComplete="organization" />
             </label>
             <label className="block sm:col-span-2">
               <span className="block text-sm text-white/60">What are you building?</span>
               <textarea
                 rows={5}
+                maxLength={LIMITS.message}
                 className={`${field} resize-none`}
                 value={answers.message}
                 onChange={(e) => set("message", e.target.value)}
@@ -311,18 +316,18 @@ export default function ProjectIntake() {
               />
             </label>
           </div>
+          <input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         </fieldset>
       )}
 
-
       <button
         type="submit"
-        disabled={!valid[step]}
+        disabled={!valid[step] || status === "sending"}
         className="mt-12 flex h-14 w-full items-center justify-center bg-[var(--logo)] text-base font-semibold text-[#141414] transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
       >
-        {step === last ? "Send" : "Next"}
+        {status === "sending" ? "Sending…" : step === last ? "Send" : "Next"}
       </button>
-      {step > 0 && (
+      {step > 0 && status !== "sending" && (
         <button type="button" onClick={() => setStep((s) => s - 1)} className="mt-5 text-white/60 underline-offset-4 hover:text-white hover:underline">
           Back
         </button>

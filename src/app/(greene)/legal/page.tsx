@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/legal" },
 };
 
-const UPDATED = "October 2026";
+const UPDATED = "December 2026";
 
 const h2 = "scroll-mt-28 text-title font-semibold tracking-[-0.04em]";
 const h3 = "mt-10 text-title font-semibold tracking-[-0.02em]";
@@ -43,8 +43,8 @@ export default function LegalPage() {
 
           <h3 className={h3}>What we collect</h3>
           <p className={p}>
-            Only what you send us. The contact form doesn&apos;t send anything on its own: it opens your email app with your brief filled in, and we
-            receive it when you press send. That usually means your name, email address, company and project details.
+            Only what you send us. When you press send on the contact form, your brief is emailed to us: your name, email address, company if you
+            give one, and project details. If it can&apos;t be sent, the form offers to open it in your own email app instead.
           </p>
 
           <h3 className={h3}>Cookies and tracking</h3>
@@ -57,7 +57,8 @@ export default function LegalPage() {
           <h3 className={h3}>Other services the site uses</h3>
           <p className={p}>
             To show prices in your currency, your browser asks a public exchange-rate service (open.er-api.com) for today&apos;s rates, at most once a day.
-            Like any website, that service can see your IP address when it answers. The site is hosted on Vercel, which keeps standard server logs.
+            Like any website, that service can see your IP address when it answers. The contact form sends your brief through Web3Forms
+            (web3forms.com), which emails it to us and keeps a copy. It may also record your IP address, browser and the time you sent it. The site is hosted on Vercel, which keeps standard server logs.
             Fonts and images are served from this site, not from third parties.
           </p>
 
@@ -70,7 +71,7 @@ export default function LegalPage() {
           <h3 className={h3}>How long we keep it</h3>
           <p className={p}>
             Emails about a project are kept while we work together and for as long as needed for our records and the law. If we don&apos;t end up working
-            together, you can ask us to delete your messages at any time.
+            together, you can ask us to delete your messages at any time. Web3Forms keeps its copy of a brief for up to three years, unless we delete it sooner.
           </p>
 
           <h3 className={h3}>Your rights</h3>

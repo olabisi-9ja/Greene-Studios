@@ -10,8 +10,7 @@
 - [Pricing](https://greenestudios.org/pricing): packages and smaller jobs
 - [Blueprint](https://greenestudios.org/blueprint): the brand guide: logo, type, colours (HEX, RGB, CMYK), imagery and patterns
 - [Map](https://greenestudios.org/map): every page on the site
-- [Studio](https://greenestudios.org/studio): who we are and how we work
-- [Team](https://greenestudios.org/team): the people at Greene
+- [Studio](https://greenestudios.org/studio): who you'll work with and how we work
 - [Journal](https://greenestudios.org/journal): notes on design and building products
 - [Start here](https://greenestudios.org/start): six-question quiz that recommends a starting package
 - [Contact](https://greenestudios.org/contact): send a project brief
