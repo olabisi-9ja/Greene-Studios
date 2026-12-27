@@ -57,8 +57,8 @@ export default function LegalPage() {
           <h3 className={h3}>Other services the site uses</h3>
           <p className={p}>
             To show prices in your currency, your browser asks a public exchange-rate service (open.er-api.com) for today&apos;s rates, at most once a day.
-            Like any website, that service can see your IP address when it answers. The contact form&apos;s emails are delivered by Resend, which handles
-            your brief to do so. The site is hosted on Vercel, which keeps standard server logs.
+            Like any website, that service can see your IP address when it answers. The contact form sends your brief through Web3Forms
+            (web3forms.com), which emails it to us and keeps a copy. It may also record your IP address, browser and the time you sent it. The site is hosted on Vercel, which keeps standard server logs.
             Fonts and images are served from this site, not from third parties.
           </p>
 
@@ -71,7 +71,7 @@ export default function LegalPage() {
           <h3 className={h3}>How long we keep it</h3>
           <p className={p}>
             Emails about a project are kept while we work together and for as long as needed for our records and the law. If we don&apos;t end up working
-            together, you can ask us to delete your messages at any time.
+            together, you can ask us to delete your messages at any time. Web3Forms keeps its copy of a brief for up to three years, unless we delete it sooner.
           </p>
 
           <h3 className={h3}>Your rights</h3>

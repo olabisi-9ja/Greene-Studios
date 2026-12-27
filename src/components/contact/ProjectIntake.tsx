@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { briefSubject, briefText, hasDetails, LIMITS, type Brief } from "@/lib/brief";
+import { briefSubject, briefText, hasDetails, LIMITS, sendBrief, type Brief } from "@/lib/brief";
 import { BRAND } from "@/lib/data";
 import { PACKAGES, type PackageId } from "@/lib/offer";
 import { useCurrency } from "@/lib/context/CurrencyContext";
@@ -10,9 +10,8 @@ import { useCurrency } from "@/lib/context/CurrencyContext";
 /**
  * Project brief, one question at a time: what, budget, timeline, details. Arriving from
  * /pricing or the /start quiz with ?package= preselects the first answer and
- * skips ahead to budget. Sending posts the brief to /api/brief, which emails
- * it to us; if that fails, the visitor can send it from their own email app or
- * copy it.
+ * skips ahead to budget. Sending emails it to us through Web3Forms (lib/brief);
+ * if that fails, the visitor can send it from their own email app or copy it.
  */
 type TypeId = PackageId | "other";
 
@@ -129,17 +128,8 @@ export default function ProjectIntake() {
 
   const send = async () => {
     setStatus("sending");
-    try {
-      const res = await fetch("/api/brief", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...brief, website: trap.current?.value ?? "" }),
-        signal: AbortSignal.timeout(15000),
-      });
-      setStatus(res.ok ? "sent" : "failed");
-    } catch {
-      setStatus("failed");
-    }
+    // a bot is told it worked, and nothing is sent
+    setStatus(trap.current?.value || (await sendBrief(brief)) ? "sent" : "failed");
   };
 
   const copy = async () => {

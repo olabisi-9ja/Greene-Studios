@@ -49,10 +49,10 @@ npm run shoot:live   # screenshot the live sites in src/lib/shipped.ts
 
 ## Security
 
-Security headers (CSP, HSTS, frame and content-type protection) are set in `next.config.mjs`. The CSP allows scripts and assets from this site only, plus `open.er-api.com` for exchange rates. If you add a third-party service (analytics, embeds), add its origin there too.
+Security headers (CSP, HSTS, frame and content-type protection) are set in `next.config.mjs`. The CSP allows scripts and assets from this site only, plus `open.er-api.com` for exchange rates and `api.web3forms.com` for the contact form. If you add a third-party service (analytics, embeds), add its origin there too.
 
 ## Deploy
 
-The contact form emails briefs through [Resend](https://resend.com). Set `RESEND_API_KEY` in Vercel (see `.env.example`). Without it, or if sending fails, the form offers the visitor's own email app instead.
+The contact form emails briefs through [Web3Forms](https://web3forms.com) (250 a month on the free plan). Its key, `FORM_KEY` in `src/lib/site.ts`, is public and decides which inbox they reach. If sending fails, the form offers the visitor's own email app instead.
 
 Vercel. Set `NEXT_PUBLIC_SITE_URL` to the live domain so canonical links, the sitemap and share images use it.

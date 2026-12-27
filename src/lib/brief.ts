@@ -1,4 +1,6 @@
-/** A project brief from the contact form: checked and written out the same way in the browser and on the server. */
+import { FORM_KEY } from "./site";
+
+/** A project brief from the contact form: how it's checked, written out and sent. */
 export type Brief = {
   /** What they need, as shown on the form, e.g. "Website". */
   type: string;
@@ -10,8 +12,8 @@ export type Brief = {
   message: string;
 };
 
-/** The longest each answer can be. */
-export const LIMITS: Record<keyof Brief, number> = { type: 60, budget: 80, timeline: 60, name: 120, email: 200, company: 120, message: 5000 };
+/** The longest each typed answer can be. */
+export const LIMITS = { name: 120, email: 200, company: 120, message: 5000 };
 
 export const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -33,3 +35,32 @@ export const briefText = (b: Brief) =>
     "",
     `Reply to: ${b.name} <${b.email}>`,
   ].join("\n");
+
+/**
+ * Emails a brief to us through Web3Forms, straight from the browser (their free
+ * plan doesn't take requests from servers). True only once they've accepted it.
+ */
+export async function sendBrief(b: Brief): Promise<boolean> {
+  const body = new FormData();
+  for (const [k, v] of Object.entries({
+    access_key: FORM_KEY,
+    subject: briefSubject(b),
+    from_name: "Greene Studios website",
+    name: b.name,
+    // replies go here
+    email: b.email.trim(),
+    company: b.company || "Not given",
+    looking_for: b.type,
+    budget: b.budget,
+    timeline: b.timeline,
+    message: b.message,
+  }))
+    body.append(k, v);
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body, signal: AbortSignal.timeout(15000) });
+    const said = (await res.json()) as { success?: boolean };
+    return res.ok && said.success === true;
+  } catch {
+    return false;
+  }
+}

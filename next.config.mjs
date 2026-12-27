@@ -25,8 +25,8 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
-      // exchange rates for prices in the visitor's currency
-      "connect-src 'self' https://open.er-api.com",
+      // exchange rates for prices in the visitor's currency, and the contact form
+      "connect-src 'self' https://open.er-api.com https://api.web3forms.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self' mailto:",
