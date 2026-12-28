@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { SiInstagram, SiX } from "react-icons/si";
+import { SiBehance, SiInstagram, SiPinterest, SiX } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import { BRAND } from "@/lib/data";
 
@@ -12,6 +12,8 @@ export const SOCIAL: { label: string; href: string; Icon: IconType }[] = [
   { label: "Instagram", href: BRAND.instagram, Icon: SiInstagram },
   { label: "X", href: BRAND.twitter, Icon: SiX },
   { label: "LinkedIn", href: BRAND.linkedin, Icon: FaLinkedin },
+  { label: "Behance", href: BRAND.behance, Icon: SiBehance },
+  { label: "Pinterest", href: BRAND.pinterest, Icon: SiPinterest },
 ];
 
 export default function SocialIcons({ className = "" }: { className?: string }) {
