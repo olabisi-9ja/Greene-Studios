@@ -59,7 +59,7 @@ export const metadata: Metadata = {
  follow: true,
  },
  // proves to Pinterest that the studio owns this domain; keep it, or the claim can lapse
- other: { "p:domain_verify": "b4c8c31da4ec6f9c5dbba9d26c7eb3f0" },
+ other: { "p:domain_verify": "e098a22c756164445a4c7ddba23fa279" },
 };
 
 
