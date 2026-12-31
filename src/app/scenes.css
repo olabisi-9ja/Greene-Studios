@@ -62,8 +62,7 @@ html.motion .g-hero { position: sticky; top: 0; height: 100svh; min-height: 0; o
   .g-hero-body { flex-direction: row; gap: 32px; padding-block: 56px 72px; }
   .g-hero-art { flex: none; width: min(38vw, calc((100svh - 128px) * 4 / 3)); }
   .g-hero-words { width: auto; flex: 0 1 46vw; align-items: flex-start; text-align: left; }
-  .g-hero-words > h1 { margin-top: 0; max-width: 20em; padding-right: 48px; font-size: 1.125rem; }
-  .g-hero-words > p:first-of-type { margin-top: 8px; }
+  .g-hero-words > p:first-child { margin-top: 0; }
   .g-hero-words > p:last-child { font-size: 1rem; }
 }
 .g-marquee {

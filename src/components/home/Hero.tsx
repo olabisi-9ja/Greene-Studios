@@ -80,7 +80,7 @@ export default function Hero() {
   return (
     <section ref={root} className="g-hero min-h-[100svh]">
       <div className="g-hero-body flex min-h-[100svh] flex-col items-center justify-center px-5 pb-28 pt-24 text-center will-change-transform sm:px-8">
-      <div className="g-hero-art grid w-[min(560px,92vw,calc((100svh-33rem)*4/3))] min-w-[180px] text-[var(--logo)]">
+      <div className="g-hero-art grid w-[min(560px,92vw,calc((100svh-27rem)*4/3))] min-w-[220px] text-[var(--logo)]">
         {WORDS.map((w, i) => (i > reach && i !== job ? null : (
           <div
             key={w.slug}
@@ -93,18 +93,15 @@ export default function Hero() {
       </div>
 
       <div className="g-hero-words flex w-full flex-col items-center">
-      <h1 className="mt-6 max-w-[30ch] text-balance text-title font-semibold leading-[1.15] tracking-[-0.03em]">
-        We help ambitious internet products look and feel as good as they actually are.
-      </h1>
-      <p className="mt-4 text-base text-[var(--brand-text-secondary)]">We design and build</p>
+      <p className="mt-8 text-base text-[var(--brand-text-secondary)] sm:text-base">We design and build</p>
       {/* clipped top and bottom for the roll-in only, never sideways, so the
           tight tracking can't shave the last letter */}
-      <div className="mt-1 h-[1.3em] pr-[0.08em] whitespace-nowrap text-display font-semibold leading-[1.3] tracking-[-0.045em] [overflow:visible_clip]">
-        <span className="sr-only">{WORDS.map((w) => w.word.toLowerCase()).join(", ")}.</span>
+      <h1 className="mt-1 h-[1.3em] pr-[0.08em] whitespace-nowrap text-display font-semibold leading-[1.3] tracking-[-0.045em] [overflow:visible_clip]">
+        <span className="sr-only">We design and build {WORDS.map((w) => w.word.toLowerCase()).join(", ")}.</span>
         <span key={word} aria-hidden="true" className={`block ${still ? "" : "fx-roll-in"}`}>
           {word}
         </span>
-      </div>
+      </h1>
       <p key={line} aria-hidden="true" className={`mt-2 min-h-[3.2em] max-w-[34ch] text-base leading-snug sm:text-title ${still ? "" : "fx-fade-up"}`}>
         {line}
       </p>
